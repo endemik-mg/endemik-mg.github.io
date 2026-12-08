@@ -1,9 +1,13 @@
 # ENDEMIK mg website
 
-Static site for ENDEMIK mg, a Malagasy clothing brand for species found nowhere else. Hosted on GitHub Pages.
+Next.js (App Router, static export) + React + Motion. Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
-- `index.html`: the page
-- `assets/css/style.css`, `assets/js/main.js`: styles and small interactions
-- `assets/img/`: logo files
+- Live: https://herizo-randrianandrasana.github.io/endemik/
+- Contact details (WhatsApp, Facebook, Instagram, email): `lib/contact.js`
+- Tees, artwork and photo mockups: `lib/tees.js`
+- Page sections: `app/page.jsx`, contact page: `app/contact/page.jsx`
+- Animations: `components/motion.jsx`
+- Styles: `app/globals.css`; fonts and logos in `public/assets/`
 
-Photos are served from Unsplash and credited in the footer.
+Local dev: `npm install` then `npm run dev` (open http://localhost:3000/endemik/).
+Photos are hotlinked from Unsplash and credited in the footer.
