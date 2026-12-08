@@ -54,9 +54,9 @@
       '<img class="mock__shade" src="'+src+'" alt="" aria-hidden="true" loading="lazy">'+
     '</div>';
   }
-  var CHIP={EN:'#FC7F3F',CR:'#D81E05'};
+  var CHIP={EN:'#D81E05',CR:'#8C1304'};
   function tag(y,s,latin,fill){return chip(182,y,s)+'<text x="200" y="'+(y+40)+'" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="'+fill+'" font-style="italic">'+latin+'</text>';}
-  function chip(x,y,s){return '<rect x="'+x+'" y="'+y+'" width="36" height="22" rx="6" fill="'+CHIP[s]+'"/><text x="'+(x+18)+'" y="'+(y+16)+'" text-anchor="middle" font-family="Archivo Black" font-size="12" fill="'+(s==='CR'?'#fff':'#161616')+'">'+s+'</text>';}
+  function chip(x,y,s){return '<rect x="'+x+'" y="'+y+'" width="36" height="22" rx="6" fill="'+CHIP[s]+'"/><text x="'+(x+18)+'" y="'+(y+16)+'" text-anchor="middle" font-family="Archivo Black" font-size="12" fill="#fff">'+s+'</text>';}
   function dark(hex){var n=parseInt(hex.slice(1),16);return ((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)<90;}
   function shirt(t,inner,side){
     var k=t.id+'-'+side, d=dark(t.fabric), sh=d?'#000':'#3a2a12', hi=d?'#fff':'#fff';
