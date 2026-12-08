@@ -379,3 +379,4 @@ h2{font-size:clamp(2rem,3.8vw,3.1rem);letter-spacing:-.02em}
 .hero2__grid{grid-template-columns:1.1fr .9fr}
 .hero2 h1{font-size:clamp(2.6rem,4.8vw,4.6rem)}
 .look figcaption{white-space:nowrap}
+.look--b img{object-position:50% 12%}
