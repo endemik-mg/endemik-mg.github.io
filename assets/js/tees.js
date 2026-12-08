@@ -40,7 +40,7 @@
       '<text x="200" y="338" text-anchor="middle" font-family="Archivo Black" font-size="42" fill="#161616">VARECIA</text>'+
       tag(356,'CR','Varecia variegata','#161616');}}
   ];
-  var PHOTO={maky:{id:'1651761179569-4ba2aa054997',tint:'#E8D9BF',x:30,y:26,w:40,tone:'light'},ayeaye:{id:'1610502778270-c5c6f4c7d575',tint:'',x:32,y:32,w:36,tone:'dark'},sifaka:{id:'1706550633351-293b55daccf4',tint:'',x:39,y:28,w:33,tone:'dark'},ruffed:{id:'1778671394516-8270eac13c42',tint:'',x:31,y:31,w:38,tone:'light'}};
+  var PHOTO={maky:{id:'1651761179569-4ba2aa054997',tint:'#E8D9BF',x:30,y:26,w:40,tone:'light'},ayeaye:{id:'1610502778270-c5c6f4c7d575',tint:'',x:32,y:32,w:36,tone:'dark'},sifaka:{id:'1706550633351-293b55daccf4',tint:'',x:37,y:28,w:33,tone:'dark'},ruffed:{id:'1778671394516-8270eac13c42',tint:'',x:31,y:31,w:38,tone:'light'}};
   function mock(t,side){
     var P=PHOTO[t.id], src='https://images.unsplash.com/photo-'+P.id+'?auto=format&fit=crop&crop=center&w=800&h=1000&q=80';
     var art= side==='back'
