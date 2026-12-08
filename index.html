@@ -10,12 +10,12 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1704175970169-da969dff845f?auto=format&fit=crop&w=1200&h=630&q=80">
 <link rel="icon" type="image/png" href="assets/img/mark.png">
 <link rel="preload" href="assets/fonts/ArchivoBlack-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=3">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/fonts.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
-<header class="nav" id="top">
+<header class="nav is-light" id="top">
   <div class="wrap nav__inner">
     <a href="./" class="nav__logo" aria-label="ENDEMIK mg home">
       <img src="assets/img/logo-light.png" alt="ENDEMIK mg" class="logo--light">
@@ -23,6 +23,7 @@
     </a>
     <nav class="nav__links" aria-label="Main">
       <a href="#tees">The tees</a>
+      <a href="#lookbook">Lookbook</a>
       <a href="#lemurs">Lemurs</a>
       <a href="#story">Story</a>
       <a href="contact.html">Contact</a>
@@ -32,21 +33,32 @@
   </div>
 </header>
 
-<section class="hero hero--lemur">
-  <img class="hero__img" src="https://images.unsplash.com/photo-1704175970169-da969dff845f?auto=format&fit=crop&w=2400&q=80" alt="Portrait of a ring-tailed lemur on a black background">
-  <div class="hero__shade"></div>
-  <div class="wrap hero__content">
-    <p class="eyebrow">Drop 01 · The Lemur Drop</p>
-    <h1>Wear what's found<br>nowhere else.</h1>
-    <p class="hero__lead">Every wild lemur on Earth lives in Madagascar, and nowhere else. Our first drop puts four of them on tees, with their real names and their real conservation status.</p>
-    <div class="hero__ctas">
-      <a href="#tees" class="btn">See the tees</a>
-      <a href="#lemurs" class="btn btn--ghost">Meet the lemurs</a>
+<section class="hero2">
+  <div class="wrap hero2__grid">
+    <div class="hero2__text">
+      <p class="eyebrow eyebrow--red">Drop 01 · The Lemur Drop</p>
+      <h1>Wear what's found nowhere else.</h1>
+      <p class="hero2__lead">Oversized tees for the lemurs of Madagascar, the only place on Earth where they live in the wild. Real names, real conservation status, cut boxy and relaxed.</p>
+      <div class="hero__ctas">
+        <a href="#tees" class="btn">Shop the drop</a>
+        <a href="#lookbook" class="btn btn--line">See the fit</a>
+      </div>
+      <dl class="hero2__facts">
+        <div><dt>4</dt><dd>tees in Drop 01</dd></div>
+        <div><dt>S–XXL</dt><dd>oversized boxy fit</dd></div>
+        <div><dt>EN · CR</dt><dd>Red List status on every tee</dd></div>
+      </dl>
     </div>
-  </div>
-  <div class="hero__label mono">
-    <span class="chip chip--en">EN</span>
-    <span>Lemur catta · Ring-tailed lemur · Maky<br><em>Madagascar · South and southwest</em></span>
+    <div class="hero2__media">
+      <figure class="hero2__photo">
+        <img src="https://images.unsplash.com/photo-1704175970169-da969dff845f?auto=format&fit=crop&w=1400&h=1700&q=80" alt="Portrait of a ring-tailed lemur on a black background">
+        <figcaption class="mono"><span class="chip chip--en">EN</span> Lemur catta · Maky</figcaption>
+      </figure>
+      <div class="hero2__tee">
+        <div class="hero2__teeart" data-tee="maky"></div>
+        <p><strong>Maky tee</strong><span class="mono">Sand · Oversized</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -62,7 +74,7 @@
     <div class="section__head section__head--row reveal">
       <div>
         <p class="eyebrow eyebrow--red">Drop 01 · The Lemur Drop</p>
-        <h2>Four lemurs.<br>Four tees.</h2>
+        <h2>Four lemurs.<br>Four oversized tees.</h2>
       </div>
       <p class="section__sub">Artwork on the front. A field label on the back, with the scientific name, the range and the Red List status. Tap <strong>Back</strong> to turn a tee around.</p>
     </div>
@@ -74,7 +86,33 @@
   </div>
 </section>
 
-<section class="species section section--dark" id="lemurs">
+<section class="lookbook section" id="lookbook">
+  <div class="wrap">
+    <div class="section__head section__head--row reveal">
+      <div>
+        <p class="eyebrow eyebrow--red">Lookbook · The fit</p>
+        <h2>Cut big.<br>Worn easy.</h2>
+      </div>
+      <p class="section__sub">Every Drop 01 tee is oversized: dropped shoulders, wide elbow-length sleeves and a longer, boxy body. Here is how the cut sits on different people and different styles.</p>
+    </div>
+    <div class="look-grid">
+      <figure class="look look--a reveal"><img src="https://images.unsplash.com/photo-1627561526813-22c96d5f8401?auto=format&fit=crop&w=900&h=1300&q=80" alt="Woman in an oversized black tee and sunglasses under city lights" loading="lazy"><figcaption><span class="mono">Look 01</span>Black, night out</figcaption></figure>
+      <figure class="look look--b reveal"><img src="https://images.unsplash.com/photo-1790316855870-23655daacd2a?auto=format&fit=crop&w=900&h=700&q=80" alt="Young man in an oversized white tee and sunglasses" loading="lazy"><figcaption><span class="mono">Look 02</span>White, street</figcaption></figure>
+      <figure class="look look--c reveal"><img src="https://images.unsplash.com/photo-1780566758468-ce92e22af6c9?auto=format&fit=crop&w=700&h=900&q=80" alt="Woman in a long oversized white tee with wide trousers" loading="lazy"><figcaption><span class="mono">Look 03</span>Long and loose</figcaption></figure>
+      <figure class="look look--d reveal"><img src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=700&h=900&q=80" alt="Man in a plain oversized white tee and cap" loading="lazy"><figcaption><span class="mono">Look 04</span>Cap and tee</figcaption></figure>
+      <figure class="look look--e reveal"><img src="https://images.unsplash.com/photo-1663573688915-c45fb3b45bba?auto=format&fit=crop&w=900&h=700&q=80" alt="Woman in a white tee and black trousers on a city street" loading="lazy"><figcaption><span class="mono">Look 05</span>City white</figcaption></figure>
+    </div>
+    <div class="fit reveal">
+      <div><span class="mono">Shoulder</span><p>Dropped, sits below the shoulder bone</p></div>
+      <div><span class="mono">Sleeve</span><p>Wide, falls to the elbow</p></div>
+      <div><span class="mono">Body</span><p>Boxy and longer than a regular tee</p></div>
+      <div><span class="mono">Sizing</span><p>Take your usual size for the oversized look, one down for a closer fit</p></div>
+    </div>
+    <p class="footnote mono">Fit references are shown on plain tees. Drop 01 prints are shown in the mockups above.</p>
+  </div>
+</section>
+
+<section class="species section section--soft" id="lemurs">
   <div class="wrap">
     <div class="section__head reveal">
       <p class="eyebrow">Meet the lemurs</p>
@@ -200,7 +238,7 @@
     </div>
     <div>
       <p class="footer__h">Explore</p>
-      <a href="#tees">The tees</a><a href="#lemurs">Lemurs</a><a href="#story">Story</a><a href="contact.html">Contact</a>
+      <a href="#tees">The tees</a><a href="#lookbook">Lookbook</a><a href="#lemurs">Lemurs</a><a href="#story">Story</a><a href="contact.html">Contact</a>
     </div>
     <div class="footer__credits">
       <p class="footer__h">Photos</p>
@@ -212,6 +250,12 @@
         <a href="https://unsplash.com/@davidclode?utm_source=endemik&utm_medium=referral">David Clode</a>,
         <a href="https://unsplash.com/@rafaelpeier?utm_source=endemik&utm_medium=referral">Rafael Peier</a> and
         <a href="https://unsplash.com/@yasmine_photo?utm_source=endemik&utm_medium=referral">Yasmine Arfaoui</a>.
+        Lookbook photos by
+        <a href="https://unsplash.com/photos/9Dl3xyR1CDk?utm_source=endemik&utm_medium=referral">Alimarel</a>,
+        <a href="https://unsplash.com/photos/EOtK1E6L5Ok?utm_source=endemik&utm_medium=referral">Albert Luphahla</a>,
+        <a href="https://unsplash.com/photos/eDu-mxcMpXY?utm_source=endemik&utm_medium=referral">Anton K Wibowo</a> and
+        <a href="https://unsplash.com/photos/ogmenj2NGho?utm_source=endemik&utm_medium=referral">Mediamodifier</a>
+        (<a href="https://unsplash.com/photos/3ZVlU7xF0PM?utm_source=endemik&utm_medium=referral">and here</a>).
         Tee artwork by ENDEMIK.
       </p>
       <p class="small muted">The EN badge refers to the Red List category code only. ENDEMIK is not affiliated with or endorsed by IUCN.</p>
@@ -220,8 +264,8 @@
   <div class="wrap footer__base mono small">© <span id="yr">2026</span> ENDEMIK mg</div>
 </footer>
 
-<script src="assets/js/contact-config.js?v=3"></script>
-<script src="assets/js/tees.js?v=4"></script>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/contact-config.js?v=5"></script>
+<script src="assets/js/tees.js?v=5"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>
