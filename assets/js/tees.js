@@ -10,7 +10,7 @@
       '<path d="M200 300 C196 236 140 214 156 160 C168 120 236 116 240 156 C243 184 210 190 204 170" fill="none" stroke="#161616" stroke-width="30" stroke-linecap="round"/>'+
       '<path d="M200 300 C196 236 140 214 156 160 C168 120 236 116 240 156 C243 184 210 190 204 170" fill="none" stroke="#F6F3EC" stroke-width="24" stroke-dasharray="13 13" stroke-linecap="butt"/>'+
       '<text x="200" y="352" text-anchor="middle" font-family="Archivo Black" font-size="46" fill="#161616" letter-spacing="2">MAKY</text>'+
-      chip(166,366,'EN')+'<text x="210" y="382" font-family="IBM Plex Mono" font-size="11" fill="#161616" font-style="italic">Lemur catta</text>';}},
+      tag(366,'EN','Lemur catta','#161616');}},
     {id:'ayeaye',name:'Stay Nosy tee',latin:'Daubentonia madagascariensis',common:'Aye-aye',status:'EN',fabric:'#161616',ink:'#F6F3EC',
      range:'East, north and west',fact:'It taps on wood and listens for grubs.',
      front:function(){return ''+
@@ -22,7 +22,7 @@
       '<path d="M200 244 L200 262" stroke="#E8D9BF" stroke-width="4" stroke-linecap="round"/>'+
       '<text x="200" y="318" text-anchor="middle" font-family="Archivo Black" font-size="40" fill="#F6F3EC">STAY</text>'+
       '<text x="200" y="358" text-anchor="middle" font-family="Archivo Black" font-size="40" fill="#F6F3EC">NOSY.</text>'+
-      chip(122,374,'EN')+'<text x="166" y="390" font-family="IBM Plex Mono" font-size="10" fill="#E8D9BF" font-style="italic">Daubentonia madagascariensis</text>';}},
+      tag(374,'EN','Daubentonia madagascariensis','#E8D9BF');}},
     {id:'sifaka',name:'Sifaka tee',latin:'Propithecus verreauxi',common:"Verreaux's sifaka",status:'CR',fabric:'#1F4D3A',ink:'#F6F3EC',
      range:'South and southwest',fact:'On open ground it crosses in sideways leaps.',
      front:function(){return ''+
@@ -31,7 +31,7 @@
       '<text x="200" y="222" text-anchor="middle" font-family="Archivo Black" font-size="34" fill="#F6F3EC">SIFAKA</text>'+
       '<text x="200" y="318" text-anchor="middle" font-family="Archivo Black" font-size="22" fill="#E8D9BF">SIDEWAYS</text>'+
       '<text x="200" y="344" text-anchor="middle" font-family="Archivo Black" font-size="22" fill="#E8D9BF">BY NATURE.</text>'+
-      chip(140,364,'CR')+'<text x="184" y="380" font-family="IBM Plex Mono" font-size="10" fill="#E8D9BF" font-style="italic">Propithecus verreauxi</text>';}},
+      tag(364,'CR','Propithecus verreauxi','#E8D9BF');}},
     {id:'ruffed',name:'Ruffed tee',latin:'Varecia variegata',common:'Black-and-white ruffed lemur',status:'CR',fabric:'#F6F3EC',ink:'#161616',
      range:'Eastern rainforests',fact:'Its loud group calls carry far through the rainforest.',
      front:function(){var r='';for(var i=0;i<28;i++){var a=i/28*Math.PI*2,x1=200+Math.cos(a)*62,y1=200+Math.sin(a)*62,x2=200+Math.cos(a)*(84+(i%2)*10),y2=200+Math.sin(a)*(84+(i%2)*10);r+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#161616" stroke-width="6" stroke-linecap="round"/>';}
@@ -39,9 +39,10 @@
       '<circle cx="180" cy="194" r="12" fill="#FC7F3F"/><circle cx="220" cy="194" r="12" fill="#FC7F3F"/>'+
       '<circle cx="180" cy="194" r="5" fill="#161616"/><circle cx="220" cy="194" r="5" fill="#161616"/>'+
       '<text x="200" y="338" text-anchor="middle" font-family="Archivo Black" font-size="42" fill="#161616">VARECIA</text>'+
-      chip(150,356,'CR')+'<text x="194" y="372" font-family="IBM Plex Mono" font-size="10" fill="#161616" font-style="italic">Varecia variegata</text>';}}
+      tag(356,'CR','Varecia variegata','#161616');}}
   ];
   var CHIP={EN:'#FC7F3F',CR:'#D81E05'};
+  function tag(y,s,latin,fill){return chip(182,y,s)+'<text x="200" y="'+(y+40)+'" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="'+fill+'" font-style="italic">'+latin+'</text>';}
   function chip(x,y,s){return '<rect x="'+x+'" y="'+y+'" width="36" height="22" rx="6" fill="'+CHIP[s]+'"/><text x="'+(x+18)+'" y="'+(y+16)+'" text-anchor="middle" font-family="Archivo Black" font-size="12" fill="'+(s==='CR'?'#fff':'#161616')+'">'+s+'</text>';}
   function shirt(t,inner,neck){
     return '<svg viewBox="0 0 400 450" role="img" aria-label="'+t.name+'">'+
@@ -57,7 +58,7 @@
     var c=t.ink, m='IBM Plex Mono';
     return chip(182,56,t.status)+
       '<text x="200" y="150" text-anchor="middle" font-family="'+m+'" font-size="11" fill="'+c+'" letter-spacing="2">SPECIMEN · DROP 01 · ALA</text>'+
-      '<text x="200" y="186" text-anchor="middle" font-family="Archivo Black" font-size="'+(t.latin.length>20?19:26)+'" fill="'+c+'" font-style="italic">'+t.latin+'</text>'+
+      '<text x="200" y="186" text-anchor="middle" font-family="Archivo Black" font-size="'+(t.latin.length>20?17:26)+'" fill="'+c+'" font-style="italic"'+(t.latin.length>20?' textLength="196" lengthAdjust="spacingAndGlyphs"':'')+'>'+t.latin+'</text>'+
       '<text x="200" y="210" text-anchor="middle" font-family="'+m+'" font-size="11" fill="'+c+'">'+t.common+'</text>'+
       '<line x1="130" y1="228" x2="270" y2="228" stroke="'+c+'" stroke-dasharray="3 4" stroke-width="1"/>'+
       '<text x="200" y="250" text-anchor="middle" font-family="'+m+'" font-size="10" fill="'+c+'">Madagascar · '+t.range+'</text>'+
