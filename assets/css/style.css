@@ -296,9 +296,11 @@ h2 .serif{font-size:.9em}
 .mock{position:absolute;inset:0;overflow:hidden;isolation:isolate}
 .mock__photo,.mock__shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mock--back .mock__photo,.mock--back .mock__shade{transform:scaleX(-1)}
+.mock__photo{object-position:center}
 .mock__tint{position:absolute;inset:0;mix-blend-mode:multiply}
 .mock__print{position:absolute;filter:blur(.25px)}
-.mock__print svg{width:100%;height:auto;display:block}
+.mock__print svg{width:100%;height:auto;display:block;filter:url(#endemik-ink)}
+.mock__patch{position:absolute;filter:blur(2px)}
 .mock--light .mock__print{mix-blend-mode:multiply;opacity:.94}
 .mock--dark .mock__print{opacity:.93}
 .mock__shade{pointer-events:none;opacity:0}

@@ -40,18 +40,38 @@
       '<text x="200" y="338" text-anchor="middle" font-family="Archivo Black" font-size="42" fill="#161616">VARECIA</text>'+
       tag(356,'CR','Varecia variegata','#161616');}}
   ];
-  var PHOTO={maky:{id:'1651761179569-4ba2aa054997',tint:'#E8D9BF',x:30,y:26,w:40,tone:'light'},ayeaye:{id:'1610502778270-c5c6f4c7d575',tint:'',x:32,y:32,w:36,tone:'dark'},sifaka:{id:'1706550633351-293b55daccf4',tint:'',x:37,y:28,w:33,tone:'dark'},ruffed:{id:'1778671394516-8270eac13c42',tint:'',x:31,y:31,w:38,tone:'light'}};
+  // Back view: flat-lay blank tees (previous mockups).
+  var FLAT={maky:{id:'1651761179569-4ba2aa054997',tint:'#E8D9BF',x:30,y:26,w:40,tone:'light'},ayeaye:{id:'1610502778270-c5c6f4c7d575',tint:'',x:32,y:32,w:36,tone:'dark'},sifaka:{id:'1706550633351-293b55daccf4',tint:'',x:37,y:28,w:33,tone:'dark'},ruffed:{id:'1778671394516-8270eac13c42',tint:'',x:31,y:31,w:38,tone:'light'}};
+  // Front view: people wearing plain tees. x/y/w are % of the 4:5 frame.
+  var MODEL={
+    maky:{id:'1745450056204-49a9cd52db91',crop:'focalpoint&fp-x=.55&fp-y=.66&fp-z=1.6',x:31,y:40,w:30,tone:'light',shade:.1,
+          patch:{x:28,y:46,w:32,h:21,c:'204,178,155'}},
+    ayeaye:{id:'1793518808366-9711a4b0b703',crop:'center',x:34,y:36,w:32,tone:'dark'},
+    sifaka:{id:'1656613070958-d95f43885f99',crop:'center',x:38.5,y:56,w:25,tone:'dark'},
+    ruffed:{id:'1688990982651-a5d751773eff',crop:'center',x:37.5,y:32,w:28,tone:'light'}
+  };
+  // Slight fabric warp plus speckled ink, applied to every print.
+  if(!document.getElementById('endemik-ink')){
+    document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="endemik-ink" x="-5%" y="-5%" width="110%" height="110%">'+
+      '<feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="7" result="w"/>'+
+      '<feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>'+
+      '<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="3" result="g"/>'+
+      '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.25" result="m"/>'+
+      '<feComposite in="d" in2="m" operator="in"/></filter></svg>');
+  }
   function mock(t,side){
-    var P=PHOTO[t.id], src='https://images.unsplash.com/photo-'+P.id+'?auto=format&fit=crop&crop=center&w=800&h=1000&q=80';
-    var art= side==='back'
+    var isBack=side==='back', P=isBack?FLAT[t.id]:MODEL[t.id];
+    var src='https://images.unsplash.com/photo-'+P.id+'?auto=format&fit=crop&crop='+(P.crop||'center')+'&w=800&h=1000&q=80';
+    var art= isBack
       ? '<svg viewBox="100 84 200 320" preserveAspectRatio="xMidYMin meet">'+back(t)+'</svg>'
       : '<svg viewBox="96 100 208 312" preserveAspectRatio="xMidYMin meet">'+t.front()+'</svg>';
-    var w=side==='back'?P.w*.92:P.w;
-    return '<div class="mock mock--'+P.tone+(side==='back'?' mock--back':'')+'">'+
+    var w=isBack?P.w*.92:P.w, pa=P.patch;
+    return '<div class="mock mock--'+P.tone+(isBack?' mock--back':'')+'">'+
       '<img class="mock__photo" src="'+src+'" alt="'+t.name+' '+side+', photo mockup" loading="lazy">'+
       (P.tint?'<span class="mock__tint" style="background:'+P.tint+'"></span>':'')+
+      (pa?'<span class="mock__patch" style="left:'+pa.x+'%;top:'+pa.y+'%;width:'+pa.w+'%;height:'+pa.h+'%;background:radial-gradient(closest-side,rgb('+pa.c+') 62%,rgba('+pa.c+',0) 100%)"></span>':'')+
       '<div class="mock__print" style="left:'+(P.x+(P.w-w)/2)+'%;top:'+P.y+'%;width:'+w+'%">'+art+'</div>'+
-      '<img class="mock__shade" src="'+src+'" alt="" aria-hidden="true" loading="lazy">'+
+      '<img class="mock__shade" src="'+src+'" alt="" aria-hidden="true" loading="lazy"'+(P.shade!=null?' style="opacity:'+P.shade+'"':'')+'>'+
     '</div>';
   }
   var CHIP={EN:'#D81E05',CR:'#8C1304'};
