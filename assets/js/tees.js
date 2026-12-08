@@ -62,7 +62,7 @@
         '<linearGradient id="g-'+k+'" x1="0" x2="1"><stop offset="0" stop-color="'+sh+'" stop-opacity="'+(so*.7)+'"/><stop offset=".22" stop-color="'+sh+'" stop-opacity="0"/><stop offset=".78" stop-color="'+sh+'" stop-opacity="0"/><stop offset="1" stop-color="'+sh+'" stop-opacity="'+(so*.8)+'"/></linearGradient>'+
         '<radialGradient id="h-'+k+'" cx=".5" cy=".32" r=".5"><stop offset="0" stop-color="'+hi+'" stop-opacity="'+ho+'"/><stop offset="1" stop-color="'+hi+'" stop-opacity="0"/></radialGradient>'+
       '</defs>'+
-      '<ellipse cx="200" cy="452" rx="150" ry="10" fill="#000" opacity=".12" filter="url(#b-'+k+')"/>'+
+      '<ellipse cx="200" cy="452" rx="150" ry="10" fill="#000" opacity=".5" filter="url(#b-'+k+')"/>'+
       '<path d="'+SHIRT+'" fill="'+t.fabric+'"/>'+
       '<g clip-path="url(#c-'+k+')">'+
         '<g transform="translate(0,8)">'+inner+'</g>'+
@@ -85,7 +85,7 @@
         '<path d="M96 430 Q200 438 304 430" stroke-dasharray="3 3"/>'+
       '</g>'+
       neck+
-      '<path d="'+SHIRT+'" fill="none" stroke="'+sh+'" stroke-opacity="'+(d?.5:.16)+'" stroke-width="1.2"/>'+
+      '<path d="'+SHIRT+'" fill="none" stroke="'+(d?'#fff':sh)+'" stroke-opacity="'+(d?.16:.16)+'" stroke-width="1.2"/>'+
       '</svg>';
   }
   function back(t){
