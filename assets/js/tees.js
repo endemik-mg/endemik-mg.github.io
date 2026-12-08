@@ -40,6 +40,20 @@
       '<text x="200" y="338" text-anchor="middle" font-family="Archivo Black" font-size="42" fill="#161616">VARECIA</text>'+
       tag(356,'CR','Varecia variegata','#161616');}}
   ];
+  var PHOTO={maky:{id:'1651761179569-4ba2aa054997',tint:'#E8D9BF',x:30,y:26,w:40,tone:'light'},ayeaye:{id:'1610502778270-c5c6f4c7d575',tint:'',x:32,y:32,w:36,tone:'dark'},sifaka:{id:'1706550633351-293b55daccf4',tint:'',x:39,y:28,w:33,tone:'dark'},ruffed:{id:'1778671394516-8270eac13c42',tint:'',x:31,y:31,w:38,tone:'light'}};
+  function mock(t,side){
+    var P=PHOTO[t.id], src='https://images.unsplash.com/photo-'+P.id+'?auto=format&fit=crop&crop=center&w=800&h=1000&q=80';
+    var art= side==='back'
+      ? '<svg viewBox="100 84 200 320" preserveAspectRatio="xMidYMin meet">'+back(t)+'</svg>'
+      : '<svg viewBox="96 100 208 312" preserveAspectRatio="xMidYMin meet">'+t.front()+'</svg>';
+    var w=side==='back'?P.w*.92:P.w;
+    return '<div class="mock mock--'+P.tone+(side==='back'?' mock--back':'')+'">'+
+      '<img class="mock__photo" src="'+src+'" alt="'+t.name+' '+side+', photo mockup" loading="lazy">'+
+      (P.tint?'<span class="mock__tint" style="background:'+P.tint+'"></span>':'')+
+      '<div class="mock__print" style="left:'+(P.x+(P.w-w)/2)+'%;top:'+P.y+'%;width:'+w+'%">'+art+'</div>'+
+      '<img class="mock__shade" src="'+src+'" alt="" aria-hidden="true" loading="lazy">'+
+    '</div>';
+  }
   var CHIP={EN:'#FC7F3F',CR:'#D81E05'};
   function tag(y,s,latin,fill){return chip(182,y,s)+'<text x="200" y="'+(y+40)+'" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="'+fill+'" font-style="italic">'+latin+'</text>';}
   function chip(x,y,s){return '<rect x="'+x+'" y="'+y+'" width="36" height="22" rx="6" fill="'+CHIP[s]+'"/><text x="'+(x+18)+'" y="'+(y+16)+'" text-anchor="middle" font-family="Archivo Black" font-size="12" fill="'+(s==='CR'?'#fff':'#161616')+'">'+s+'</text>';}
@@ -100,13 +114,13 @@
       '<text x="200" y="398" text-anchor="middle" font-family="Archivo Black" font-size="15" fill="'+c+'" opacity=".9">ENDEMIK mg</text>';
   }
   window.ENDEMIK_TEE=function(id,side){var t=tees.filter(function(x){return x.id===id})[0];return t?shirt(t,side==='back'?back(t):t.front(),side||'front')+'':'';};
-  document.querySelectorAll('[data-tee]').forEach(function(el){el.innerHTML=window.ENDEMIK_TEE(el.dataset.tee,'front')});
+  document.querySelectorAll('[data-tee]').forEach(function(el){var t=tees.filter(function(x){return x.id===el.dataset.tee})[0];if(t)el.innerHTML=mock(t,'front')});
   var grid=document.getElementById('tee-grid'); if(!grid) return;
   grid.innerHTML=tees.map(function(t,i){
     return '<article class="tee reveal" data-side="front">'+
       '<div class="tee__stage">'+
-        '<div class="tee__side tee__front">'+shirt(t,t.front(),'front')+'</div>'+
-        '<div class="tee__side tee__back">'+shirt(t,back(t),'back')+'</div>'+
+        '<div class="tee__side tee__front">'+mock(t,'front')+'</div>'+
+        '<div class="tee__side tee__back">'+mock(t,'back')+'</div>'+
         '<span class="chip chip--'+t.status.toLowerCase()+' tee__chip">'+t.status+'</span>'+
         '<span class="tee__no mono">0'+(i+1)+'</span>'+
         '<div class="tee__toggle" role="group" aria-label="View"><button class="is-on" data-v="front">Front</button><button data-v="back">Back</button></div>'+
