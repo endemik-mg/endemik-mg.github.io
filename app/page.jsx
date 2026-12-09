@@ -5,7 +5,7 @@ import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
 import LemurFilm from '@/components/LemurFilm';
 import Reviews from '@/components/Reviews';
-import { Reveal, Stagger, Item, Counter, Parallax, Magnetic } from '@/components/motion';
+import { Reveal, Stagger, Item, Parallax } from '@/components/motion';
 import { asset, RESERVE } from '@/lib/contact';
 
 const U = (id, q) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&${q}&q=70`;
@@ -38,15 +38,14 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="section__head section__head--split">
             <div>
-              <p className="eyebrow">The collection</p>
-              <h2>Four lemurs. <span className="serif">four oversized tees.</span></h2>
+              <h2>Four lemurs, four tees</h2>
             </div>
-            <p className="lead">Artwork on the front. A field label on the back, with the scientific name, the range and the Red List status. Hover a tee and tap <strong>Back</strong> to turn it around.</p>
+            <p className="lead">Artwork on the front. A field label on the back, with the scientific name, the range and the Red List status. Tap <strong>Back</strong> to see it.</p>
           </Reveal>
           <Tees />
           <Reveal className="tees__cta">
             <p>Pre-orders open soon. Message us on WhatsApp to reserve your size.</p>
-            <Magnetic><a href={RESERVE} target="_blank" rel="noopener" className="btn">Reserve on WhatsApp</a></Magnetic>
+            <a href={RESERVE} target="_blank" rel="noopener" className="btn">Reserve on WhatsApp</a>
           </Reveal>
         </div>
       </section>
@@ -55,10 +54,9 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="section__head section__head--split">
             <div>
-              <p className="eyebrow">Lookbook · The fit</p>
-              <h2>Cut big. <span className="serif">worn easy.</span></h2>
+              <h2>How it fits</h2>
             </div>
-            <p className="lead">Every Drop 01 tee is oversized. Here is how that cut sits on different people and different styles.</p>
+            <p className="lead">Every Drop 01 tee has the same oversized cut. These photos show that cut on plain tees, without our prints.</p>
           </Reveal>
           <Stagger className="look-grid" gap={0.1}>
             {LOOKS.map(([k, id, q, alt, cap], i) => (
@@ -73,7 +71,6 @@ export default function Home() {
               <Item key={h}><span>0{i + 1}</span><h4>{h}</h4><p>{p}</p></Item>
             ))}
           </Stagger>
-          <p className="footnote">Fit references are shown on plain tees. Drop 01 prints are shown in the mockups above.</p>
         </div>
       </section>
 
@@ -91,8 +88,7 @@ export default function Home() {
             <div className="fieldlabel__scale"><span></span><span></span><span></span><span></span><em className="mono small">Only here.</em></div>
           </div></Reveal>
           <Reveal delay={0.15}>
-            <p className="eyebrow">Anatomy of a tee</p>
-            <h2>A species card <span className="serif">you can wear.</span></h2>
+            <h2>What's printed where</h2>
             <Stagger as="ol" className="steps" gap={0.15}>
               {[['Front', 'The artwork. The lemur itself, or one detail like a ringed tail or a pair of eyes. Bold, simple, screen-printed.'], ['Back', "A status line set like a museum field label, with the lemur's real names and where it lives."], ['Neck label', 'The EN badge, your size, and one fact about the lemur to start a conversation.']].map(([h, p], i) => (
                 <Item as="li" key={h}><b>0{i + 1}</b><div><h4>{h}</h4><p>{p}</p></div></Item>
@@ -106,7 +102,6 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="section__head section__head--split">
             <div>
-              <p className="eyebrow">Meet the lemurs</p>
               <h2>Only in Madagascar. <span className="serif">almost all at risk.</span></h2>
             </div>
             <p className="lead">In 2020 the IUCN found that 103 of the 107 lemur species still living were threatened, and about a third were Critically Endangered.</p>
@@ -133,10 +128,9 @@ export default function Home() {
             <p className="eyebrow">EN · DEMIK · mg</p>
             <h2>Almost everything here <span className="serif">lives nowhere else.</span></h2>
             <p>Roughly 9 in 10 of Madagascar's species are found only on this island. Yet many of us, even here at home, don't know their names.</p>
-            <p>ENDEMIK makes clothes that each tell one species' story. We start with the lemurs, because no animal says Madagascar more clearly, and few are in more trouble. Not a souvenir. Streetwear with a field biologist's soul.</p>
+            <p>ENDEMIK makes clothes that each tell one species' story. We start with the lemurs, because no animal says Madagascar more clearly, and few are in more trouble.</p>
             <div className="stats">
-              <div><strong><Counter to={1} duration={0.8} /></strong><span>island where wild lemurs live</span></div>
-              <div><strong><Counter to={103} />/107</strong><span>lemur species threatened (IUCN, 2020)</span></div>
+              <div><strong>103/107</strong><span>lemur species threatened (IUCN, 2020)</span></div>
               <div><strong>EN</strong><span>Red List code for Endangered, and the start of our name</span></div>
             </div>
           </Reveal>
@@ -148,9 +142,8 @@ export default function Home() {
       <section className="section faq" id="faq">
         <div className="wrap faq__grid">
           <Reveal>
-            <p className="eyebrow">Questions</p>
-            <h2>Everything <span className="serif">you need to know.</span></h2>
-            <p className="lead">Anything else? Ask us on WhatsApp and a real person will answer.</p>
+            <h2>Questions</h2>
+            <p className="lead">Something else? Ask us on WhatsApp.</p>
           </Reveal>
           <Reveal delay={0.15}><Faq /></Reveal>
         </div>
@@ -159,12 +152,11 @@ export default function Home() {
       <section className="join" id="join">
         <Reveal className="wrap join__inner">
           <img src={asset('/assets/img/logo-light.png')} alt="ENDEMIK mg" className="join__logo" />
-          <p className="eyebrow eyebrow--center">Get on the list</p>
-          <h2>Be first when <span className="serif">the drop lands.</span></h2>
+          <h2>Want one?</h2>
           <p className="lead">Message us on WhatsApp to reserve your size, or follow EndemiK mg on Facebook for news and new species.</p>
           <div className="ctas">
-            <Magnetic><a href={RESERVE} target="_blank" rel="noopener" className="btn">Message on WhatsApp</a></Magnetic>
-            <Magnetic><a href={asset('/contact/')} className="btn btn--line">All contacts</a></Magnetic>
+            <a href={RESERVE} target="_blank" rel="noopener" className="btn">Message on WhatsApp</a>
+            <a href={asset('/contact/')} className="btn btn--line">All contacts</a>
           </div>
         </Reveal>
       </section>
