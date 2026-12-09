@@ -1,6 +1,7 @@
 import './globals.css';
 import { ScrollProgress } from '@/components/motion';
 import { asset } from '@/lib/contact';
+import Glass from '@/components/Glass';
 
 export const metadata = {
   title: "ENDEMIK mg · Wear what's found nowhere else",
@@ -24,6 +25,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href={asset('/assets/css/fonts.css')} />
       </head>
       <body>
+        <Glass />
         <ScrollProgress />
         {/* Fabric warp and speckled ink for the tee prints. */}
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
