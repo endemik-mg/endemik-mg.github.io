@@ -8,7 +8,7 @@ import Reviews from '@/components/Reviews';
 import { Reveal, Stagger, Item, Counter, Parallax, Magnetic } from '@/components/motion';
 import { asset, RESERVE } from '@/lib/contact';
 
-const U = (id, q) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&${q}&q=80`;
+const U = (id, q) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&${q}&q=70`;
 
 const LOOKS = [
   ['a', '1627561526813-22c96d5f8401', 'w=900&h=1300', 'Woman in an oversized black tee and sunglasses under city lights', 'Black, night out'],
