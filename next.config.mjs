@@ -1,5 +1,6 @@
-// Static export for GitHub Pages. The site lives at /endemik on github.io.
-const base = process.env.BASE_PATH ?? '/endemik';
+// Static export for GitHub Pages. The site is served from the root of endemik-mg.github.io.
+// Set BASE_PATH (e.g. /endemik) only if it is ever served from a sub-path again.
+const base = process.env.BASE_PATH ?? '';
 
 export default {
   output: 'export',

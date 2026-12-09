@@ -2,7 +2,7 @@
 
 Next.js (App Router, static export) + React + Motion. Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
-- Live: https://herizo-randrianandrasana.github.io/endemik/
+- Live: https://endemik-mg.github.io/
 - Contact details (WhatsApp, Facebook, Instagram, email): `lib/contact.js`
 - Tees, artwork and photo mockups: `lib/tees.js`
 - Page sections: `app/page.jsx`, contact page: `app/contact/page.jsx`
