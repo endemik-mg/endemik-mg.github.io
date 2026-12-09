@@ -47,3 +47,27 @@
 .nav.is-solid:not(.nav--static) .nav__links a:not(.btn){font-size:.66rem}
 .nav.is-solid:not(.nav--static) .btn--small{padding:9px 16px;font-size:.64rem}
 @media (max-width:760px){.nav.is-solid:not(.nav--static) .nav__logo img{height:26px}}
+
+/* ---- order panel on each tee ---- */
+.order{margin-top:16px;display:grid;gap:12px}
+.order__row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.order__price{font-family:var(--cond);font-stretch:62%;font-weight:800;font-size:1.4rem;letter-spacing:.02em;white-space:nowrap;color:var(--text)}
+.order__price--ask{font:600 .66rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.order__guide-btn{all:unset;cursor:pointer;white-space:nowrap;font:600 .62rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--sand);border-bottom:1px dashed rgba(232,217,191,.5);padding-bottom:2px}
+.order__guide-btn:focus-visible,.order__sizes button:focus-visible,.order__qty button:focus-visible{outline:1px solid var(--en);outline-offset:3px}
+.guide{font-size:.8rem;color:#B5BDB8;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:12px 14px;display:grid;gap:8px}
+.guide b{color:var(--text);font-weight:600}
+.guide table{width:100%;border-collapse:collapse;font-family:var(--mono,monospace);font-size:.74rem}
+.guide th,.guide td{text-align:left;padding:4px 0;border-bottom:1px solid var(--line)}
+.guide th{color:var(--mute);font-weight:500}
+.order__sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.order__sizes button{cursor:pointer;font:700 .7rem var(--body);letter-spacing:.08em;padding:9px 0;color:var(--text);background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:2px;transition:background .2s,color .2s,border-color .2s}
+.order__sizes button:hover{border-color:var(--sand)}
+.order__sizes button.is-on{background:var(--sand);color:#111;border-color:var(--sand)}
+.order__qty{display:flex;align-items:center;border:1px solid var(--line2);border-radius:2px}
+.order__qty button{cursor:pointer;width:32px;height:36px;font:600 1rem var(--body);color:var(--text);background:none;border:0}
+.order__qty span{min-width:22px;text-align:center;font-weight:700;font-size:.85rem}
+.order__go{flex:1;display:inline-flex;justify-content:center;align-items:center;height:38px;font:700 .64rem var(--body);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--cr);border-radius:2px;transition:filter .2s,transform .2s}
+.order__go:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.order__go.is-off{background:rgba(255,255,255,.06);color:var(--mute);cursor:default;transform:none;filter:none}
+.order__total{font-size:.7rem;color:var(--mute);text-align:right}
