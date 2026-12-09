@@ -1,0 +1,60 @@
+/* ---- v13: glass ---- */
+:root{
+  --glass:rgba(22,30,27,.42); --glass-2:rgba(30,40,36,.32);
+  --glass-line:rgba(255,255,255,.10); --glass-hi:rgba(255,255,255,.16);
+  --glass-blur:blur(22px) saturate(160%);
+}
+body{background:var(--bg)}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 0%,rgba(7,10,9,.2) 75%)}
+.ambient__blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.85;animation:float 22s ease-in-out infinite alternate}
+.ambient__blob--red{width:46vw;height:46vw;left:-12vw;top:0;background:radial-gradient(circle,rgba(216,30,5,.55),rgba(216,30,5,0) 70%)}
+.ambient__blob--green{width:52vw;height:52vw;top:0;background:radial-gradient(circle,rgba(31,77,58,.85),rgba(31,77,58,0) 70%);animation-duration:28s}
+.ambient__blob--sand{width:38vw;height:38vw;right:-10vw;top:0;background:radial-gradient(circle,rgba(232,217,191,.3),rgba(232,217,191,0) 70%);animation-duration:34s}
+@keyframes float{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,-3vh,0) scale(1.08)}100%{transform:translate3d(-3vw,4vh,0) scale(.95)}}
+
+/* sections let the glow through */
+.footer{background:rgba(5,7,6,.55);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-top-color:var(--glass-line)}
+
+/* frosted surfaces */
+.drop-card,.tee,.card,.channel,.order-box,.tees__cta,.look figcaption,.fit > div,.stats > div{
+  background:linear-gradient(155deg,var(--glass-2),var(--glass) 60%);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px rgba(255,255,255,.02),0 30px 60px -30px rgba(0,0,0,.7);
+}
+.channel--whatsapp{background:linear-gradient(160deg,rgba(31,77,58,.5),var(--glass) 70%)}
+/* pointer light on glass */
+.drop-card::before,.tee::before,.card::before,.channel::before,.order-box::before,.tees__cta::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.09),transparent 45%);
+}
+.drop-card:hover::before,.tee:hover::before,.card:hover::before,.channel:hover::before,.order-box:hover::before,.tees__cta:hover::before{opacity:1}
+.tees__cta,.fit > div,.stats > div{position:relative}
+.tee:hover,.card:hover,.channel:hover{border-color:rgba(255,255,255,.2)}
+.fit > div{padding:24px}
+.stats > div{padding:20px 22px}
+.look figcaption{left:14px;right:auto;bottom:14px;padding:10px 14px;border-radius:2px}
+
+/* nav: clear glass, more frosted once you scroll */
+.nav{transition:background .4s,backdrop-filter .4s,border-color .4s,padding .35s}
+.nav.is-solid,.nav--static{background:rgba(12,17,15,.38);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid var(--glass-line);box-shadow:inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px -20px rgba(0,0,0,.8)}
+
+/* small glass bits */
+.tag,.tee__toggle,.contact-hero__img figcaption{background:rgba(20,27,24,.4);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.btn--line{background:rgba(255,255,255,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--glass-hi)}
+.btn--line:hover{background:rgba(255,255,255,.1)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.strip{background:rgba(7,10,9,.25);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top-color:var(--glass-line)}
+.qa__item{background:rgba(22,30,27,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-line);margin-bottom:10px;padding:0 22px;transition:background .3s}
+.qa__item:last-child{border-bottom:1px solid var(--glass-line)}
+.qa__item.is-open,.qa__item:hover{background:rgba(30,40,36,.42)}
+.order-form input,.order-form select,.order-form textarea{background:rgba(255,255,255,.04);backdrop-filter:blur(10px);border-color:var(--glass-line)}
+.tee__stage,.card__img{overflow:hidden}
+
+@media (max-width:760px){
+  .nav{background:rgba(12,17,15,.5);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+  .nav__links{background:rgba(7,10,9,.72);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%)}
+  .ambient__blob{filter:blur(60px)}
+}
+@media (prefers-reduced-motion:reduce){.ambient__blob{animation:none}}
