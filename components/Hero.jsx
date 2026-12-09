@@ -4,7 +4,9 @@ import { tees, mock } from '@/lib/tees';
 import { RESERVE } from '@/lib/contact';
 import { Magnetic, Tilt, EASE } from './motion';
 
-const HERO = 'https://images.unsplash.com/photo-1792986938320-625a690b7fa8?auto=format&fit=crop&w=2400&q=80';
+const HERO_BASE = 'https://images.unsplash.com/photo-1792986938320-625a690b7fa8?auto=format&fit=crop&q=70';
+const HERO = HERO_BASE + '&w=1800';
+const HERO_SET = [900, 1400, 1800, 2400].map((w) => `${HERO_BASE}&w=${w} ${w}w`).join(', ');
 const NAMES = ['Maky', 'Aye-aye', 'Sifaka', 'Varecia', 'Indri'];
 
 const word = {
@@ -31,6 +33,9 @@ export default function Hero() {
       <motion.img
         className="hero__img"
         src={HERO}
+        srcSet={HERO_SET}
+        sizes="100vw"
+        fetchPriority="high"
         alt="Black-and-white ruffed lemur (Varecia variegata) looking into the camera on a dark background"
         style={{ y: imgY, x: mx, opacity: fade }}
         initial={{ scale: 1.18, filter: 'blur(8px)' }}
