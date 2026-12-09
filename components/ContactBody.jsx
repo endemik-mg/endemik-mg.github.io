@@ -15,9 +15,8 @@ export default function ContactBody() {
       <section className="contact-hero">
         <div className="wrap contact-hero__grid">
           <div>
-            <motion.p className="eyebrow" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>Contact</motion.p>
             <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.3 }}>
-              Say hi. <span className="serif">stay nosy.</span>
+              Say hi
             </motion.h1>
             <motion.p className="contact-hero__lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6 }}>
               Reserve a tee from the Lemur Drop, ask about sizes, or tell us which species should come next. WhatsApp is the fastest way to reach us.
@@ -56,8 +55,7 @@ export default function ContactBody() {
 
           <Reveal className="order-box">
             <div>
-              <p className="eyebrow">Reserve a tee</p>
-              <h2>Tell us <span className="serif">what you want.</span></h2>
+              <h2>Reserve a tee</h2>
               <p>Pick a tee and a size. We'll open WhatsApp with your message ready to send.</p>
             </div>
             <form className="order-form" onSubmit={submit}>
