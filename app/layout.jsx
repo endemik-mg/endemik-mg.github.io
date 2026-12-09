@@ -1,5 +1,4 @@
 import './globals.css';
-import { ScrollProgress } from '@/components/motion';
 import { asset } from '@/lib/contact';
 import Glass from '@/components/Glass';
 import { SHARE_IMAGE } from '@/lib/share';
@@ -42,7 +41,6 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <Glass />
-        <ScrollProgress />
         {/* Fabric warp and speckled ink for the tee prints. */}
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
           <filter id="endemik-ink" x="-5%" y="-5%" width="110%" height="110%">
