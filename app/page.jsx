@@ -3,6 +3,8 @@ import Hero from '@/components/Hero';
 import Tees from '@/components/Tees';
 import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
+import LemurFilm from '@/components/LemurFilm';
+import Reviews from '@/components/Reviews';
 import { Reveal, Stagger, Item, Counter, Parallax, Magnetic } from '@/components/motion';
 import { asset, RESERVE } from '@/lib/contact';
 
@@ -121,6 +123,8 @@ export default function Home() {
         </div>
       </section>
 
+      <LemurFilm />
+
       <section className="band story" id="story">
         <Parallax className="band__img" src={U('1570742544137-3a469196c32b', 'w=2400')} alt="The Avenue of the Baobabs near Morondava at sunrise" loading="lazy" />
         <div className="band__shade"></div>
@@ -138,6 +142,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <Reviews />
 
       <section className="section faq" id="faq">
         <div className="wrap faq__grid">
@@ -170,6 +176,7 @@ export default function Home() {
           {' '}Lookbook photos by {cr('https://unsplash.com/photos/9Dl3xyR1CDk', 'Alimarel')}, {cr('https://unsplash.com/photos/EOtK1E6L5Ok', 'Albert Luphahla')}, {cr('https://unsplash.com/photos/eDu-mxcMpXY', 'Anton K Wibowo')} and {cr('https://unsplash.com/photos/ogmenj2NGho', 'Mediamodifier')} ({cr('https://unsplash.com/photos/3ZVlU7xF0PM', 'and here')}).
           {' '}Blank tees for the mockups by {cr('https://unsplash.com/photos/4rUYuwJ2vGw', 'mockupbee')}, {cr('https://unsplash.com/photos/Cs4GVbMqKGY', 'Ryan Hoffman')}, {cr('https://unsplash.com/photos/Z_8Fx39Bl0o', 'Joshua Díaz')} and {cr('https://unsplash.com/photos/8ACmRoleM24', 'Avtar Singh')}.
           {' '}Models wearing the tees by {cr('https://unsplash.com/photos/-jEnBG6BMVw', 'Alexander Mass')}, {cr('https://unsplash.com/photos/JWBeQfrOqhw', 'Ernest Flowers')}, {cr('https://unsplash.com/photos/e2gyCkNhPaU', 'Abdullah Arain')} and {cr('https://unsplash.com/photos/Dddi23xkZGc', 'Joseph Okon')}.
+          {' '}Lemur video by {cr('https://www.pexels.com/@enginakyurt', 'Engin Akyurt')} on Pexels.
           {' '}Tee artwork by ENDEMIK.
         </p>
         <p className="small muted">The EN badge refers to the Red List category code only. ENDEMIK is not affiliated with or endorsed by IUCN.</p>
