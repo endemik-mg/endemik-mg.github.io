@@ -1,24 +1,53 @@
 name: Deploy to GitHub Pages
 
+# Every push to main is built, published and saved as a numbered version
+# (git tag v1, v2, v3 ... plus a GitHub Release with the list of changes).
+#
+# To go back to an older version: Actions > "Deploy to GitHub Pages" >
+# "Run workflow", type the version (for example v3) and press "Run workflow".
+# The site is rebuilt from that version. The code on main is not changed.
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish, for example v3. Leave empty to publish the latest main.'
+        required: false
+        default: ''
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      is_new: ${{ steps.ver.outputs.is_new }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version || github.ref }}
+          fetch-depth: 0
+      - id: ver
+        name: Work out the version number
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+            echo "is_new=false" >> "$GITHUB_OUTPUT"
+          else
+            last=$(git tag -l 'v[0-9]*' | sed 's/^v//' | sort -n | tail -1)
+            echo "version=v$(( ${last:-0} + 1 ))" >> "$GITHUB_OUTPUT"
+            echo "is_new=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,9 +56,11 @@ jobs:
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
+          NEXT_PUBLIC_VERSION: ${{ steps.ver.outputs.version }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -39,3 +70,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    needs: [build, deploy]
+    if: needs.build.outputs.is_new == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save this version as a tag and a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
