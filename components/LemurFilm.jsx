@@ -42,7 +42,7 @@ export default function LemurFilm() {
       <div className="wrap">
         <Reveal className="film__card">
           <p className="eyebrow">Maky · Lemur catta</p>
-          <h2>Better <span className="serif">together.</span></h2>
+          <h2>Better together</h2>
           <p>Ring-tailed lemurs live in troops and huddle in tight balls to keep warm. On cool mornings they sit up and face the sun to warm their bellies. Our Maky tee is for them.</p>
         </Reveal>
       </div>
