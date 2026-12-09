@@ -2,15 +2,31 @@ import './globals.css';
 import { ScrollProgress } from '@/components/motion';
 import { asset } from '@/lib/contact';
 import Glass from '@/components/Glass';
+import { SHARE_IMAGE } from '@/lib/share';
+
+const SITE = 'https://endemik-mg.github.io';
+const DESC = 'ENDEMIK mg is a Malagasy clothing brand. Drop 01 is the Lemur Drop: oversized tees for lemurs found only in Madagascar, with their real names and conservation status.';
 
 export const metadata = {
+  metadataBase: new URL(SITE),
   title: "ENDEMIK mg · Wear what's found nowhere else",
-  description: 'ENDEMIK mg is a Malagasy clothing brand. Drop 01 is the Lemur Drop: tees for lemurs found only in Madagascar, with their real names and conservation status.',
-  icons: { icon: asset('/assets/img/mark.png') },
+  description: DESC,
+  alternates: { canonical: '/' },
+  icons: { icon: asset('/assets/img/mark.png'), apple: asset('/assets/img/mark.png') },
   openGraph: {
+    type: 'website',
+    url: SITE + '/',
+    siteName: 'ENDEMIK mg',
+    locale: 'en_US',
     title: 'ENDEMIK mg · The Lemur Drop',
-    description: 'Clothing for species found nowhere else. Drop 01: lemurs.',
-    images: ['https://images.unsplash.com/photo-1792986938320-625a690b7fa8?auto=format&fit=crop&w=1200&h=630&q=80'],
+    description: 'Oversized tees for lemurs found only in Madagascar. Pre-order yours on WhatsApp.',
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ENDEMIK mg · The Lemur Drop',
+    description: 'Oversized tees for lemurs found only in Madagascar. Pre-order on WhatsApp.',
+    images: [SHARE_IMAGE.url],
   },
 };
 
