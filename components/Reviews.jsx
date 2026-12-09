@@ -48,8 +48,7 @@ export default function Reviews() {
     <section className="section rate" id="reviews">
       <div className="wrap rate__grid">
         <Reveal>
-          <p className="eyebrow">Reviews</p>
-          <h2>Rate <span className="serif">your tee.</span></h2>
+          <h2>Reviews</h2>
           {count ? (
             <div className="rate__summary">
               <span className="rate__avg">{avg.toFixed(1)}</span>
