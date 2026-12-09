@@ -22,7 +22,7 @@ export default function Footer({ children }) {
         </div>
         <div className="footer__credits">{children}</div>
       </div>
-      <div className="wrap footer__base mono small">© {new Date().getFullYear()} ENDEMIK mg</div>
+      <div className="wrap footer__base mono small">© {new Date().getFullYear()} ENDEMIK mg{process.env.NEXT_PUBLIC_VERSION ? ` · ${process.env.NEXT_PUBLIC_VERSION}` : ''}</div>
     </footer>
   );
 }
