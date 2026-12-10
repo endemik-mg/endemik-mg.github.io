@@ -149,9 +149,9 @@ export default function Home() {
             <img src={asset('/assets/img/logo-light.png')} alt="ENDEMIK mg" className="about__logo" />
             <h3>About the name</h3>
             <dl>
-              <div><dt>K</dt><dd>Endemic in English, endémique in French. Malagasy is written without c or q, so we spelled it with a k. It looks familiar to Malagasy readers and is still easy to read for everyone else.</dd></div>
               <div><dt className="about__en">EN</dt><dd>EN is the IUCN Red List code for Endangered. It is red because each tee points to the status of the species on it.</dd></div>
               <div><dt>I</dt><dd>The striped I is the tail of a ring-tailed lemur.</dd></div>
+              <div><dt>K</dt><dd>Endemic in English, endémique in French. Malagasy is written without c or q, so we spelled it with a k. It looks familiar to Malagasy readers and is still easy to read for everyone else.</dd></div>
             </dl>
           </Reveal>
         </div>
