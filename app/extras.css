@@ -74,6 +74,7 @@
 
 /* ---- language menu ---- */
 .nav__inner > .nav__links{margin-left:auto}
+@media (min-width:1001px){.nav__links a{white-space:nowrap}}
 .lang{position:relative;flex:none}
 .lang__btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:600 .7rem var(--body);letter-spacing:.14em;color:var(--text);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:2px;padding:8px 10px}
 .lang__btn:hover{border-color:rgba(255,255,255,.3)}
