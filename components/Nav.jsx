@@ -9,7 +9,7 @@ const LINKS = [
   ['The tees', '/#tees'],
   ['Lookbook', '/#lookbook'],
   ['Lemurs', '/#lemurs'],
-  ['Story', '/#story'],
+  ['About us', '/#story'],
   ['FAQ', '/#faq'],
 ];
 
