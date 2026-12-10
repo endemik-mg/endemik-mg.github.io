@@ -137,6 +137,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section about" id="about">
+        <div className="wrap about__grid">
+          <Reveal className="about__text">
+            <h2>Who we are</h2>
+            <p>ENDEMIK was started by a couple. We both studied conservation, we both still work in it, and for years we have watched Madagascar's biodiversity keep declining.</p>
+            <p>We wanted to do more for conservation here, and we kept coming back to clothes. A shirt carries a message wherever it goes, to people who never asked to hear it. That is how ENDEMIK began.</p>
+            <p>In many ways Madagascar is exceptionally blessed with its biodiversity. We want that known, by the rest of the world and by Malagasy people here at home.</p>
+          </Reveal>
+          <Reveal delay={0.15} className="about__name">
+            <img src={asset('/assets/img/logo-light.png')} alt="ENDEMIK mg" className="about__logo" />
+            <h3>About the name</h3>
+            <dl>
+              <div><dt>K</dt><dd>Endemic in English, endémique in French. Malagasy is written without c or q, so we spelled it with a k. It looks familiar to Malagasy readers and is still easy to read for everyone else.</dd></div>
+              <div><dt className="about__en">EN</dt><dd>EN is the IUCN Red List code for Endangered. It is red because each tee points to the status of the species on it.</dd></div>
+              <div><dt>I</dt><dd>The striped I is the tail of a ring-tailed lemur.</dd></div>
+            </dl>
+          </Reveal>
+        </div>
+      </section>
+
       <Reviews />
 
       <section className="section faq" id="faq">
