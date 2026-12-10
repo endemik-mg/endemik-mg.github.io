@@ -2,7 +2,7 @@
 import { motion, useScroll, useTransform } from 'motion/react';
 import { tees, mock } from '@/lib/tees';
 import { RESERVE } from '@/lib/contact';
-import { EASE } from './motion';
+import { EASE, Tilt } from './motion';
 
 const HERO_BASE = 'https://images.unsplash.com/photo-1792986938320-625a690b7fa8?auto=format&fit=crop&q=70';
 const HERO = HERO_BASE + '&w=1800';
@@ -48,7 +48,7 @@ export default function Hero() {
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.4 }}>
-          <div className="drop-card">
+          <Tilt className="drop-card" max={6}>
             <div className="drop-card__top"><span>The Lemur Drop</span><span className="chip chip--en">EN</span></div>
             <div className="drop-card__art" dangerouslySetInnerHTML={{ __html: mock(maky, 'front') }} />
             <div className="drop-card__name"><h3>Maky tee</h3><span>Lemur catta</span></div>
@@ -59,7 +59,7 @@ export default function Hero() {
               <li>Field label with Red List status on the back</li>
             </ul>
             <a href="#tees" className="btn btn--block">View all four</a>
-          </div>
+          </Tilt>
         </motion.div>
       </div>
     </section>
