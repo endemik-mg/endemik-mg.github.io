@@ -98,3 +98,16 @@
 .footer a,.film__credit a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s,color .2s}
 .footer a:hover,.film__credit a:hover{background-size:100% 1px}
 @media (prefers-reduced-motion:reduce){.btn::before{display:none}}
+
+/* ---- about us ---- */
+.about__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:start}
+.about__text p{color:#C3CAC5;font-size:1.08rem;margin-bottom:1.1rem;max-width:600px}
+.about__name{border:1px solid var(--line);background:rgba(255,255,255,.03);padding:clamp(24px,3vw,40px)}
+.about__logo{width:min(260px,70%);display:block;margin-bottom:1.8rem}
+.about__name h3{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:1rem;font-family:var(--body);font-weight:600}
+.about__name dl{margin:0}
+.about__name dl div{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.about__name dt{font-family:var(--cond);font-stretch:62%;font-weight:800;font-size:2rem;line-height:1;color:var(--text)}
+.about__name dt.about__en{color:#E8341A}
+.about__name dd{margin:0;color:#C3CAC5;font-size:.95rem;line-height:1.55}
+@media (max-width:1000px){.about__grid{grid-template-columns:1fr}}
