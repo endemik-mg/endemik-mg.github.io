@@ -71,3 +71,29 @@
 .order__go:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .order__go.is-off{background:rgba(255,255,255,.06);color:var(--mute);cursor:default;transform:none;filter:none}
 .order__total{font-size:.7rem;color:var(--mute);text-align:right}
+
+/* ---- language menu ---- */
+.nav__inner > .nav__links{margin-left:auto}
+.lang{position:relative;flex:none}
+.lang__btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:600 .7rem var(--body);letter-spacing:.14em;color:var(--text);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:2px;padding:8px 10px}
+.lang__btn:hover{border-color:rgba(255,255,255,.3)}
+.lang__caret{width:9px;height:6px;opacity:.7}
+.flag{width:20px;height:14px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.lang__menu{position:absolute;right:0;top:calc(100% + 8px);min-width:170px;list-style:none;margin:0;padding:6px;background:rgba(12,17,15,.92);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -20px rgba(0,0,0,.8);z-index:60}
+.lang__menu button{width:100%;display:flex;align-items:center;gap:10px;cursor:pointer;padding:9px 10px;font:500 .85rem var(--body);color:#C3CAC5;background:none;border:0;border-radius:2px;text-align:left}
+.lang__menu button:hover,.lang__menu button.is-on{background:rgba(255,255,255,.07);color:var(--text)}
+.lang__short{font-weight:700;font-size:.7rem;letter-spacing:.12em;min-width:22px}
+@media (max-width:1000px){.lang{margin-left:auto}.lang__btn{padding:7px 8px}}
+
+/* ---- quiet motion ---- */
+/* a soft light passes over the red buttons on hover */
+.btn:not(.btn--line){position:relative;overflow:hidden}
+.btn:not(.btn--line)::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
+.btn:not(.btn--line):hover::before{left:120%}
+/* lookbook captions rise a little with the photo zoom */
+.look figcaption{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.look:hover figcaption{transform:translateY(-4px)}
+/* text links underline from the left */
+.footer a,.film__credit a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s,color .2s}
+.footer a:hover,.film__credit a:hover{background-size:100% 1px}
+@media (prefers-reduced-motion:reduce){.btn::before{display:none}}
