@@ -111,3 +111,16 @@
 .about__name dt.about__en{color:#E8341A}
 .about__name dd{margin:0;color:#C3CAC5;font-size:.95rem;line-height:1.55}
 @media (max-width:1000px){.about__grid{grid-template-columns:1fr}}
+
+/* ---- terms page ---- */
+.terms{max-width:780px;padding-top:70px;padding-bottom:110px}
+.terms h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:1rem}
+.terms__date{color:var(--mute);margin-bottom:2rem}
+.terms__intro{font-size:1.12rem;color:#C3CAC5;padding-bottom:2rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.terms section{padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.terms h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.9rem;display:flex;align-items:baseline;gap:14px}
+.terms__n{font-family:var(--body);font-size:.75rem;letter-spacing:.14em;color:#E8341A;font-weight:600}
+.terms p{color:#C3CAC5;margin-bottom:.8rem;line-height:1.65}
+.terms__biz div{display:flex;gap:12px;font-size:.9rem}.terms__biz dt{color:var(--mute);min-width:120px}.terms__biz dd{margin:0}
+.terms__contact{display:flex;flex-wrap:wrap;gap:12px 28px}
+.terms__contact a{color:var(--text);border-bottom:1px solid #E8341A;padding-bottom:2px}
