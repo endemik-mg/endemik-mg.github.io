@@ -4,11 +4,11 @@ import Glass from '@/components/Glass';
 import { SHARE_IMAGE } from '@/lib/share';
 
 const SITE = 'https://endemik-mg.github.io';
-const DESC = 'ENDEMIK mg is a Malagasy clothing brand. Drop 01 is the Lemur Drop: oversized tees for lemurs found only in Madagascar, with their real names and conservation status.';
+const DESC = 'ENDEMIK mg is a young Malagasy conservation association. We train students in field conservation, plant native forest islands at the edge of the rainforest, and make tees for the species we work for.';
 
 export const metadata = {
   metadataBase: new URL(SITE),
-  title: "ENDEMIK mg · Wear what's found nowhere else",
+  title: "ENDEMIK mg · Protect what's found nowhere else",
   description: DESC,
   alternates: { canonical: '/' },
   icons: { icon: asset('/assets/img/mark.png'), apple: asset('/assets/img/mark.png') },
@@ -17,13 +17,13 @@ export const metadata = {
     url: SITE + '/',
     siteName: 'ENDEMIK mg',
     locale: 'en_US',
-    title: 'ENDEMIK mg · The Lemur Drop',
+    title: 'ENDEMIK mg · Conservation association, Madagascar',
     description: 'Oversized tees for lemurs found only in Madagascar. Pre-order yours on WhatsApp.',
     images: [SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ENDEMIK mg · The Lemur Drop',
+    title: 'ENDEMIK mg · Conservation association, Madagascar',
     description: 'Oversized tees for lemurs found only in Madagascar. Pre-order on WhatsApp.',
     images: [SHARE_IMAGE.url],
   },

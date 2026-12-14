@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import LemurFilm from '@/components/LemurFilm';
 import Reviews from '@/components/Reviews';
 import { Reveal, Stagger, Item, Parallax } from '@/components/motion';
-import { asset, RESERVE } from '@/lib/contact';
+import { asset, RESERVE, CONTACT } from '@/lib/contact';
 
 const U = (id, q) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&${q}&q=70`;
 
@@ -26,6 +26,12 @@ const LEMURS = [
   ['1781642349363-2fdacb95fe54', 'Indri clinging to a tree trunk high in the forest', 'CR', 'Indri', 'Indri indri', 'The largest living lemur, famous for its haunting song that carries across the eastern rainforest.'],
 ];
 
+const WORK = [
+  ['01', 'Endemik Field School', 'From 2027', 'Ten days in the rainforest for Malagasy university students, taught mostly in Malagasy, then three months of mentoring on a project of their own. Free for the students we select.', 'Lemurs, frogs, birds and plants, field methods, and time with the people who live next to the forest.'],
+  ['02', 'Nosy Ala, forest islands', 'From 2027', 'Instead of covering whole hillsides, we plant small dense islands of native trees near standing forest. Birds, bats and lemurs visit them and drop seeds, and the forest fills in between.', 'Village households raise the seedlings and are paid for every tree still alive after a year. Every island gets a field label and a place on a public map.'],
+  ['03', 'Endemik wear', 'Now', 'Tees for the species we work for, with their real names and Red List status on the back. Drop 01 is four lemurs.', 'The tees take the story to people who would never read a report.'],
+];
+
 const cr = (href, name) => <a href={`${href}?utm_source=endemik&utm_medium=referral`}>{name}</a>;
 
 export default function Home() {
@@ -33,6 +39,29 @@ export default function Home() {
     <>
       <Nav />
       <Hero />
+
+      <section className="section work" id="work">
+        <div className="wrap">
+          <Reveal className="section__head section__head--split">
+            <div>
+              <p className="eyebrow">What we do</p>
+              <h2>People, forest, <span className="serif">and the story told on a tee.</span></h2>
+            </div>
+            <p className="lead">ENDEMIK began as a clothing label. It is now growing into a conservation association with two field programs, and the tees are one part of the work.</p>
+          </Reveal>
+          <Stagger className="work__grid" gap={0.12}>
+            {WORK.map(([n, h, when, p, more]) => (
+              <Item as="article" key={h} className="work__item">
+                <div className="work__top"><span className="work__n">{n}</span><span className="work__when">{when}</span></div>
+                <h3>{h}</h3>
+                <p>{p}</p>
+                <p className="work__more">{more}</p>
+              </Item>
+            ))}
+          </Stagger>
+          <p className="footnote">Both field programs start in 2027. We will publish what we do and what we find here, including the numbers that go badly.</p>
+        </div>
+      </section>
 
       <section className="section" id="tees">
         <div className="wrap">
@@ -128,7 +157,7 @@ export default function Home() {
             <p className="eyebrow">EN · DEMIK · mg</p>
             <h2>Almost everything here <span className="serif">lives nowhere else.</span></h2>
             <p>Roughly 9 in 10 of Madagascar's species are found only on this island. Yet many of us, even here at home, don't know their names.</p>
-            <p>ENDEMIK makes clothes that each tell one species' story. We start with the lemurs, because no animal says Madagascar more clearly, and few are in more trouble.</p>
+            <p>ENDEMIK started with clothes that each tell one species' story, beginning with the lemurs, because no animal says Madagascar more clearly, and few are in more trouble. Now we also want to put students in the forest and grow forest back.</p>
             <div className="stats">
               <div><strong>103/107</strong><span>lemur species threatened (IUCN, 2020)</span></div>
               <div><strong>EN</strong><span>Red List code for Endangered, and the start of our name</span></div>
@@ -144,6 +173,7 @@ export default function Home() {
             <p>ENDEMIK was started by a couple. We both studied conservation, we both still work in it, and for years we have watched Madagascar's biodiversity keep declining.</p>
             <p>We wanted to do more for conservation here, and we kept coming back to clothes. A shirt carries a message wherever it goes, to people who never asked to hear it. That is how ENDEMIK began.</p>
             <p>In many ways Madagascar is exceptionally blessed with its biodiversity. We want that known, by the rest of the world and by Malagasy people here at home.</p>
+            <p>The tees were a start. Now we are building ENDEMIK into a conservation association, based in the southeast between Farafangana and Ranomafana, so that we can train the next Malagasy conservationists and restore forest with the people who live beside it.</p>
           </Reveal>
           <Reveal delay={0.15} className="about__name">
             <img src={asset('/assets/img/logo-light.png')} alt="ENDEMIK mg" className="about__logo" />
@@ -153,6 +183,27 @@ export default function Home() {
               <div><dt>I</dt><dd>The striped I is the tail of a ring-tailed lemur.</dd></div>
               <div><dt>K</dt><dd>Endemic in English, endémique in French. Malagasy is written without c or q, so we spelled it with a k. It looks familiar to Malagasy readers and is still easy to read for everyone else.</dd></div>
             </dl>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section support" id="support">
+        <div className="wrap">
+          <Reveal className="section__head section__head--split">
+            <div>
+              <p className="eyebrow">Support us</p>
+              <h2>Help us start <span className="serif">well.</span></h2>
+            </div>
+            <p className="lead">We are setting ENDEMIK mg up as a registered association. Until it has its own bank account, we are not taking donations through this site. Here is how you can help now.</p>
+          </Reveal>
+          <Stagger className="fit support__grid" gap={0.1}>
+            {[['Partner with us', 'Universities, parks, research stations and villages: we want to plan the Field School and the forest islands with you.'], ['Fund a program', 'Funders and donors: we can send our concept note, budget and plans for 2027 to 2029.'], ['Lend equipment or time', 'Binoculars, GPS units, field guides, sound recorders, or a few days of teaching in the field.'], ['Wear the story', 'Reserve a Drop 01 tee and wear a Malagasy species where people will ask about it.']].map(([h, p], i) => (
+              <Item key={h}><span>0{i + 1}</span><h4>{h}</h4><p>{p}</p></Item>
+            ))}
+          </Stagger>
+          <Reveal className="support__cta">
+            <a href={`mailto:${CONTACT.email}`} className="btn">Email us</a>
+            <a href={RESERVE} target="_blank" rel="noopener" className="btn btn--line">Message on WhatsApp</a>
           </Reveal>
         </div>
       </section>
@@ -172,8 +223,8 @@ export default function Home() {
       <section className="join" id="join">
         <Reveal className="wrap join__inner">
           <img src={asset('/assets/img/logo-light.png')} alt="ENDEMIK mg" className="join__logo" />
-          <h2>Want one?</h2>
-          <p className="lead">Message us on WhatsApp to reserve your size, or follow EndemiK mg on Facebook for news and new species.</p>
+          <h2>Want to be part of it?</h2>
+          <p className="lead">Message us on WhatsApp to reserve a tee or talk about working together, or follow EndemiK mg on Facebook for news from the field.</p>
           <div className="ctas">
             <a href={RESERVE} target="_blank" rel="noopener" className="btn">Message on WhatsApp</a>
             <a href={asset('/contact/')} className="btn btn--line">All contacts</a>

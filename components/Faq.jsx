@@ -3,6 +3,9 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
 const QA = [
+  ['Is ENDEMIK a charity?', "We are a young conservation association from Madagascar. We are registering ENDEMIK mg as an association in Madagascar, and we will publish our registration details on this site once they are in place."],
+  ['Does buying a tee fund conservation?', "The tees pay for themselves and help us get started. Before we say that part of a tee goes to the Field School or the forest islands, we will publish the exact amount and report the totals every year."],
+  ['Can my university or organization work with you?', 'Yes. We are looking for university departments, parks, research stations and villages to work with. Write to us by email or on WhatsApp.'],
   ['How do I order a tee?', "Message us on WhatsApp with the tee and your size, or fill in the short form on the contact page and we'll open WhatsApp with your message ready to send. Pre-orders open soon."],
   ['What does "oversized fit" mean?', 'Dropped shoulders, wide sleeves that fall to the elbow, and a boxy body that is longer than a regular tee. Take your usual size for the relaxed look, or one size down for a closer fit.'],
   ['How much does a tee cost?', "We'll share the price when pre-orders open. Message us on WhatsApp to hear first."],

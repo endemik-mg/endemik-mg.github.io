@@ -8,7 +8,7 @@ export default function Footer({ children }) {
       <div className="wrap footer__grid">
         <div>
           <img src={asset('/assets/img/logo-light.png')} alt="ENDEMIK mg" className="footer__logo" />
-          <p className="mono small">Rare by nature. Made in the spirit of Madagascar.</p>
+          <p className="mono small">A Malagasy conservation association. Field School, forest islands and lemur tees.</p>
           <div className="footer__social">
             {live.map((c) => (
               <a key={c.k} href={c.href} target="_blank" rel="noopener" aria-label={c.label}><Icon k={c.k} /></a>
@@ -17,8 +17,8 @@ export default function Footer({ children }) {
         </div>
         <div>
           <p className="footer__h">Explore</p>
-          <Link href="/#tees">The tees</Link><Link href="/#lookbook">Lookbook</Link><Link href="/#lemurs">Lemurs</Link>
-          <Link href="/#story">About us</Link><Link href="/#faq">FAQ</Link><Link href="/contact/">Contact</Link>
+          <Link href="/#work">What we do</Link><Link href="/#tees">The tees</Link><Link href="/#lookbook">Lookbook</Link><Link href="/#lemurs">Lemurs</Link>
+          <Link href="/#story">About us</Link><Link href="/#support">Support us</Link><Link href="/#faq">FAQ</Link><Link href="/contact/">Contact</Link>
           <Link href="/terms/">Terms and conditions</Link>
         </div>
         <div className="footer__credits">{children}</div>

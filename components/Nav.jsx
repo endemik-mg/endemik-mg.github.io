@@ -6,11 +6,11 @@ import { asset, RESERVE } from '@/lib/contact';
 import LangSwitch from './LangSwitch';
 
 const LINKS = [
+  ['What we do', '/#work'],
   ['The tees', '/#tees'],
-  ['Lookbook', '/#lookbook'],
   ['Lemurs', '/#lemurs'],
   ['About us', '/#story'],
-  ['FAQ', '/#faq'],
+  ['Support us', '/#support'],
 ];
 
 export default function Nav({ solid = false, current }) {
