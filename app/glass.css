@@ -1,23 +1,24 @@
 /* Frosted surfaces remain opaque enough to read without backdrop-filter. */
 :root {
-  --frost: blur(20px) saturate(140%);
+  --frost: blur(15px) saturate(135%);
   --glass-edge: inset 0 1px 0 #ffffff70, 0 10px 32px #102f2210;
   --ease-out: cubic-bezier(.2,.7,.2,1);
 }
 .nav {
-  background: rgba(250,249,244,.84);
+  background: rgba(250,249,244,.68);
   border-bottom: 1px solid #ffffff70;
   box-shadow: 0 3px 20px #0c241b0d;
 }
+.nav .nav__links a:not(.btn):is(:hover,[aria-current]){color:var(--cr-deep)}
 .nav, .lang__menu, .species-control, .look figcaption, .card, .work__grid article,
 .tee, .channel, .rate__form, .order-box {
   -webkit-backdrop-filter: var(--frost);
   backdrop-filter: var(--frost);
 }
-.lang__menu {border-radius:14px;background:#fffef9f0;border:1px solid white}
+.lang__menu {border-radius:14px;background:#fffef9d6;border:1px solid white}
 .lang__menu button {border-radius:9px}
 .species-control, .look figcaption {
-  background: linear-gradient(120deg,#ffffff18,transparent 80%), #0a211987;
+  background: linear-gradient(120deg,#ffffff18,transparent 80%), #0a21195e;
   border: 1px solid #ffffff45;
   box-shadow: inset 0 1px 0 #ffffff26, 0 8px 26px #00150e22;
 }
@@ -39,16 +40,16 @@
 }
 .work__grid {gap:clamp(16px,2vw,32px)}
 .work__grid article, .tee, .channel, .rate__form, .order-box, .card {
-  background:linear-gradient(138deg,#ffffffb8,#ffffff64);
-  border:1px solid #fffffff0;
+  background:linear-gradient(138deg,#ffffff69,#ffffff2b);
+  border:1px solid #ffffffa8;
   border-radius:20px;
   box-shadow:var(--glass-edge);
 }
 .work__grid article {padding:clamp(22px,2.2vw,36px)}
 .tee__stage {border-radius:12px}
-.tee__toggle {border-radius:25px;overflow:hidden;border:1px solid #ffffff70;background:#10221ec2}
+.tee__toggle {border-radius:25px;overflow:hidden;border:1px solid #ffffff70;background:#10221ea6}
 .tee__pill {border-radius:20px}
-.channel--whatsapp {background:#dfefdebb}
+.channel--whatsapp {background:#dfefde80}
 .film__card {border-radius:20px;-webkit-backdrop-filter:var(--frost)}
 #lemurs {
   background:
@@ -107,6 +108,7 @@
   to {opacity:1;translate:0 0}
 }
 @media (prefers-reduced-motion:no-preference) {
+  .nav__links .btn {transition:padding .26s ease,background-color .25s,color .25s}
   .hero__img {animation:settle 4.6s var(--ease-out);transform-origin:60% 45%}
   .hero__copy > * {animation:rise-in .68s var(--ease-out) backwards}
   .hero__copy h1 {animation-delay:.07s}

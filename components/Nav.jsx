@@ -14,14 +14,16 @@ const LINKS = [
 
 export default function Nav({ current }) {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [active, setActive] = useState(null);
   const toggle = useRef(null);
   const close = () => setOpen(false);
 
   useEffect(() => {
-    if (current) return;
     const sections = LINKS.map(([, id]) => document.getElementById(id)).filter(Boolean);
     const pick = () => {
+      setCompact(window.scrollY > 8);
+      if (current) return;
       const line = window.innerHeight * 0.35;
       const section = sections.filter(el => el.getBoundingClientRect().top <= line).pop();
       setActive(section?.id === 'support' && section.getBoundingClientRect().bottom < line ? null : section?.id);
@@ -47,7 +49,7 @@ export default function Nav({ current }) {
   }, [open]);
 
   return (
-    <header className={open ? 'nav is-open' : 'nav'} id="top"
+    <header className={open ? 'nav is-open' : 'nav'} id="top" data-compact={compact}
       onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
       <div className="wrap nav__inner">
         <Link href="/" className="nav__logo" aria-label="ENDEMIK mg home" onClick={close}>

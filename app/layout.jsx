@@ -36,9 +36,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preload" href={asset('/assets/fonts/Archivo-var.woff2')} as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href={asset('/assets/fonts/Anton-400.woff2')} as="font" type="font/woff2" crossOrigin="" />
         <link rel="preload" href={asset('/assets/fonts/PlayfairDisplay-Italic.woff2')} as="font" type="font/woff2" crossOrigin="" />
-        <link rel="stylesheet" href={asset('/assets/css/fonts.css')} />
+        <link rel="stylesheet" href={asset('/assets/css/fonts.css?v=2')} />
       </head>
       <body>
         {/* Fabric warp and speckled ink for the tee prints. */}
