@@ -1,7 +1,7 @@
 'use client';
 import { motion } from 'motion/react';
 import { CHANNELS, CONTACT, Icon, wa } from '@/lib/contact';
-import { Reveal, Stagger, itemVariants, EASE } from './motion';
+import { Parallax, Reveal, Stagger, itemVariants, EASE } from './motion';
 
 export default function ContactBody() {
   function submit(e) {
@@ -23,7 +23,9 @@ export default function ContactBody() {
             </motion.p>
           </div>
           <motion.figure className="contact-hero__img" initial={{ opacity: 0, scale: 0.92, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.2, ease: EASE, delay: 0.3 }}>
-            <img src="https://images.unsplash.com/photo-1792986938320-625a690b7fa8?auto=format&fit=crop&w=900&h=900&q=70" decoding="async" alt="Black-and-white ruffed lemur with amber eyes" />
+            <Parallax className="contact-hero__frame">
+              <img src="https://images.unsplash.com/photo-1792986938320-625a690b7fa8?auto=format&fit=crop&w=900&h=900&q=70" decoding="async" alt="Black-and-white ruffed lemur with amber eyes" />
+            </Parallax>
             <figcaption className="mono"><span className="chip chip--cr">CR</span> Varecia variegata</figcaption>
           </motion.figure>
         </div>

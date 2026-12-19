@@ -34,7 +34,7 @@ function Tee({ t, i }) {
       </div>
       <p className="mono tee__latin">{t.latin} · {t.common}</p>
       <p className="tee__fact">{t.fact}</p>
-      <p className="mono tee__meta">Oversized · 100% cotton · S–XXL</p>
+      <p className="mono tee__meta">Oversized · 100% cotton · S to XXL</p>
       <Order t={t} />
     </motion.article>
   );

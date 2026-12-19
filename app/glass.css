@@ -35,7 +35,7 @@
 .work, #tees, .contact-channels {
   background:
     radial-gradient(ellipse 42% 52% at 15% 60%,#d5e4d5,transparent),
-    radial-gradient(ellipse 40% 56% at 88% 50%,#f5dfc6,transparent),
+    radial-gradient(ellipse 40% 56% at 88% 50%,#f8d7ca,transparent),
     var(--bg);
 }
 .work__grid {gap:clamp(16px,2vw,32px)}
@@ -54,7 +54,7 @@
 #lemurs {
   background:
     radial-gradient(ellipse 58% 58% at 8% 55%,#c0d8c9,transparent),
-    radial-gradient(ellipse 52% 58% at 94% 54%,#f0d8b6,transparent),
+    radial-gradient(ellipse 52% 58% at 94% 54%,#f2d2bf,transparent),
     #f4f5ed;
 }
 .profile-note {margin-top:14px;max-width:50ch;font-size:.88rem;color:var(--mute)}
@@ -115,13 +115,13 @@
   .hero__copy .lead {animation-delay:.15s}
   .hero__copy .ctas {animation-delay:.24s}
   .species-control a,.lang__menu,.is-open .nav__links {animation:rise-in .34s var(--ease-out)}
-  .card,.btn,.species-control button,.work__top svg,.profile-arrow,.hero .text-link svg,.hero .btn svg {
+  .card,.btn,.species-control button,.work__top img,.profile-arrow,.hero .text-link svg,.hero .btn svg {
     transition:translate .32s var(--ease-out),background-color .25s,color .25s,border-color .25s,box-shadow .32s;
   }
   .btn:active,.species-control button:active {translate:0 2px}
   .card:focus-visible .profile-arrow {translate:2px -2px}
   @supports (animation-timeline:view()) {
-    .section__head,.work__grid article,.about__photo,.card,.tee,.support__grid>div {
+    .section__head,.work__grid article,.card,.tee,.support__grid>div {
       animation:reveal-section linear backwards;
       animation-timeline:view();
       animation-range:entry 0% entry 24%;
@@ -133,7 +133,7 @@
   .card:hover {translate:0 -6px}
   .card:hover .card__img img {transform:scale(1.06)}
   .card:hover .profile-arrow,.species-control a:hover .profile-arrow {translate:2px -2px}
-  .work__grid article:hover svg {translate:0 -4px}
+  .work__grid article:hover .work__top img {translate:0 -4px}
   .hero .btn:hover svg {translate:0 3px}
   .hero .text-link:hover svg {translate:4px 0}
   .nav__links a:not(.btn) {position:relative}

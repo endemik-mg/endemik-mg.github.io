@@ -6,7 +6,7 @@ import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
 import LemurFilm from '@/components/LemurFilm';
 import Reviews from '@/components/Reviews';
-import { Reveal, Stagger, Item } from '@/components/motion';
+import { Parallax, Reveal, Stagger, Item } from '@/components/motion';
 import { asset, RESERVE, CONTACT, wa } from '@/lib/contact';
 
 const U = (id, q) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&${q}&q=70`;
@@ -28,31 +28,10 @@ const LEMURS = [
 ];
 
 const WORK = [
-  ['Endemik Field School', 'From 2027', 'Malagasy university students will spend ten days in the rainforest, learning field methods in Malagasy. Each student will then have three months of mentoring for a research project.', 'Selected students will attend free of charge. They’ll study lemurs, frogs, birds and plants and spend time with people who live beside the forest.'],
-  ['Nosy Ala', 'From 2027', 'We plan to work with local families to grow small islands of native trees beside existing forest. Birds, bats and lemurs can carry seeds from one island to the next.', 'Families will raise seedlings and receive payment for each tree still alive after a year. We plan to label each island and show it on a public map.'],
-  ['Endemik wear', 'Now', 'Our first collection features four lemurs. Each tee pairs an illustration with a field label showing the species’ scientific name, habitat and conservation status.'],
+  ['field-frog', 'Endemik Field School', 'From 2027', 'Malagasy university students will spend ten days in the rainforest, learning field methods in Malagasy. Each student will then have three months of mentoring for a research project.', 'Selected students will attend free of charge. They’ll study lemurs, frogs, birds and plants and spend time with people who live beside the forest.'],
+  ['ravenala', 'Nosy Ala', 'From 2027', 'We plan to work with local families to grow small islands of native trees beside existing forest. Birds, bats and lemurs can carry seeds from one island to the next.', 'Families will raise seedlings and receive payment for each tree still alive after a year. We plan to label each island and show it on a public map.'],
+  ['maki', 'Endemik wear', 'Now', 'Our first collection features four lemurs. Each tee pairs an illustration with a field label showing the species’ scientific name, habitat and conservation status.'],
 ];
-
-function WorkIcon({ index }) {
-  return (
-    <svg viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor"
-      strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {index === 0 && <>
-        <path d="M28 20C21 15 13 14 5 15v28q12-2 23 5 11-7 23-5V15c-8-1-16 0-23 5v28M10 22q7 0 12 3m-12 4q7 0 12 3m-12 4q7 0 12 3" />
-        <path d="M34 38l9-15m-6 10q-5-8 8-11 1 12-8 11Z" stroke="var(--accent)" />
-      </>}
-      {index === 1 && <>
-        <circle cx="38" cy="14" r="7" fill="var(--accent)" stroke="none" />
-        <path d="M3 47q15-9 30-3l13 5M29 43q11-8 24-3M17 42V23m0 10-5-5m5 0 5-5M15 36C-2 35 10 9 17 7c7 2 19 28 3 29M38 39V29m-3 7q-7-4 2-15m2 0q10 12 2 15" />
-      </>}
-      {index === 2 && <>
-        <path d="M19 9 6 15 2 28l11 4 2-5v21h26V27l2 5 11-4-4-13-13-6q-9 12-18 0Z" />
-        <path d="M19 9q-1 12 9 12T37 9M15 44h26" />
-        <path d="M34 29v7m-3-5h6" stroke="var(--accent)" strokeWidth="3" />
-      </>}
-    </svg>
-  );
-}
 
 const cr = (href, name) => <a href={`${href}?utm_source=endemik&utm_medium=referral`}>{name}</a>;
 
@@ -66,36 +45,39 @@ export default function Home() {
           <div className="wrap">
             <h2>What we do</h2>
             <div className="work__grid">
-              {WORK.map(([title, when, description, more], i) => (
+              {WORK.map(([plate, title, when, description, more]) => (
                 <article key={title}>
-                  <div className="work__top"><WorkIcon index={i} /><span>{when}</span></div>
+                  <div className="work__top">
+                    <img src={asset(`/assets/img/${plate}.jpg`)} alt="" loading="lazy" />
+                    <span>{when}</span>
+                  </div>
                   <h3>{title}</h3>
                   <p>{description}</p>
                   {more && <details><summary>Program details</summary><p>{more}</p></details>}
-                  {i === 2 && <a className="drop-link" href="#tees">See the tees</a>}
+                  {plate === 'maki' && <a className="drop-link" href="#tees">See the tees</a>}
                 </article>
               ))}
             </div>
-            <p className="footnote">Both field programs are planned for 2027. We’ll share our progress and results here.</p>
           </div>
         </section>
 
         <section className="section about" id="about">
-          <div className="wrap about__grid" id="story">
+          <Parallax className="about__landscape">
             <img className="about__photo" src={U('1570742544137-3a469196c32b', 'w=1200')} alt="Avenue of the Baobabs near Morondava at sunrise" loading="lazy" />
+          </Parallax>
+          <div className="wrap about__grid" id="story">
             <div className="about__text">
-              <p className="eyebrow">About us</p>
-              <h2>Who we are</h2>
-              <p>ENDEMIK mg is a Malagasy conservation initiative based between Farafangana and Ranomafana in southeastern Madagascar.</p>
-              <p>We began with a simple idea. A lemur on a T-shirt might catch your eye. Turn the shirt over and you’ll find its name, where it lives and how threatened it is.</p>
-              <p>Our next step is to bring students into the rainforest and work with local families to restore native forest. We’re preparing to launch the Field School and Nosy Ala in 2027.</p>
+              <h2>About us</h2>
+              <p>We’re a Malagasy conservation team based between Farafangana and Ranomafana, in the southeast of the island.</p>
+              <p>The striped tail in our logo belongs to the maky. You’ll find it on one of our first four tees, along with the name scientists use for it, Lemur catta.</p>
+              <p>We’re preparing two projects for 2027. At the Field School, students will learn to study wildlife in Malagasy. Through Nosy Ala, families will grow patches of native forest beside the trees that remain.</p>
               <details className="about__name">
                 <summary>About the name</summary>
                 <img src={asset('/assets/img/logo.png')} alt="ENDEMIK mg" className="about__logo" />
               <dl>
-                <div><dt className="about__en">EN</dt><dd>EN is the IUCN Red List code for Endangered. It is red because each tee points to the status of the species on it.</dd></div>
+                <div><dt className="about__en">EN</dt><dd>The red EN stands for Endangered on the IUCN Red List.</dd></div>
                 <div><dt>I</dt><dd>The striped I is the tail of a ring-tailed lemur.</dd></div>
-                <div><dt>K</dt><dd>Endemic in English, endémique in French. Malagasy is written without c or q, so we spelled it with a k. It looks familiar to Malagasy readers and is still easy to read for everyone else.</dd></div>
+                <div><dt>K</dt><dd>The Malagasy alphabet has no c or q. We took the English word “endemic” and the French “endémique” and gave them a Malagasy ending.</dd></div>
               </dl>
               </details>
             </div>
@@ -107,7 +89,7 @@ export default function Home() {
             <Reveal className="section__head section__head--split">
               <div>
                 <h2>Meet the lemurs</h2>
-                <p className="profile-note">Each card opens a New England Primate Conservancy profile in a new tab.</p>
+                <p className="profile-note">Species profiles by New England Primate Conservancy</p>
               </div>
               <p className="lead">In 2020 the IUCN found that 103 of the 107 lemur species still living were threatened, and about a third were Critically Endangered.</p>
             </Reveal>
@@ -130,7 +112,7 @@ export default function Home() {
                 </a>
               ))}
             </div>
-            <p className="footnote">Status chips show each species' IUCN Red List category. We check them again before every print run, because categories change.</p>
+            <p className="footnote">On the IUCN Red List, EN means Endangered and CR means Critically Endangered. We check each species’ status before printing.</p>
           </div>
         </section>
 
@@ -196,7 +178,7 @@ export default function Home() {
             <Reveal delay={0.15}>
               <h2>What's printed where</h2>
               <Stagger as="ol" className="steps" gap={0.15}>
-                {[['Front', 'The artwork. The lemur itself, or one detail like a ringed tail or a pair of eyes. Bold, simple, screen-printed.'], ['Back', "A status line set like a museum field label, with the lemur's real names and where it lives."], ['Neck label', 'The EN badge, your size, and one fact about the lemur to start a conversation.']].map(([h, p], i) => (
+                {[['Front', 'We screen-print the lemur or a detail you can recognise, like the rings on a maky’s tail.'], ['Back', "A field label gives the lemur’s names, habitat and conservation status."], ['Neck label', 'The EN badge, your size, and one fact about the lemur to start a conversation.']].map(([h, p], i) => (
                   <Item as="li" key={h}><b>0{i + 1}</b><div><h4>{h}</h4><p>{p}</p></div></Item>
                 ))}
               </Stagger>
@@ -215,7 +197,7 @@ export default function Home() {
               <p className="lead">We are setting ENDEMIK mg up as a registered association. Until it has its own bank account, we are not taking donations through this site. Here is how you can help now.</p>
             </Reveal>
             <Stagger className="fit support__grid" gap={0.1}>
-              {[['Partner with us', 'Universities, parks, research stations and villages: we want to plan the Field School and the forest islands with you.'], ['Fund a program', 'Funders and donors: we can send our concept note, budget and plans for 2027 to 2029.'], ['Lend equipment or time', 'Binoculars, GPS units, field guides, sound recorders, or a few days of teaching in the field.'], ['Wear the story', 'Reserve a Drop 01 tee and wear a Malagasy species where people will ask about it.']].map(([h, p], i) => (
+              {[['Partner with us', 'We’d like to plan both projects with local villages, universities, parks and research stations.'], ['Fund a program', 'Ask us for the project outline, budget and work plan for 2027 to 2029.'], ['Lend equipment or time', 'Binoculars, GPS units, field guides, sound recorders, or a few days of teaching in the field.'], ['Reserve a tee', 'Choose a lemur from our first collection and send us your size on WhatsApp.']].map(([h, p], i) => (
                 <Item key={h}><span>0{i + 1}</span><h4>{h}</h4><p>{p}</p></Item>
               ))}
             </Stagger>
@@ -238,7 +220,12 @@ export default function Home() {
       </main>
 
       <Footer>
-        <details><summary>Photos</summary>
+        <details><summary>Photos &amp; illustrations</summary>
+        <p className="small">Illustrations ·{' '}
+          <a href="https://www.pinterest.com/pin/429108670738850393/">Bilder-Atlas zur wissenschaftlich-populären Naturgeschichte der Wirbelthiere</a>,{' '}
+          <a href="https://www.pinterest.com/pin/327285097898922450/">Ravenala madagascariensis</a>,{' '}
+          <a href="https://www.pinterest.com/pin/519954719476304083/">Dictionnaire universel d’histoire naturelle</a>.
+        </p>
         <p className="small">From Unsplash by{' '}
           {cr('https://unsplash.com/@davidclode', 'David Clode')}, {cr('https://unsplash.com/@jcguarinpenaranda', 'Juan Camilo Guarin P')}, {cr('https://unsplash.com/@brewbottle', 'Bob Brewer')}, {cr('https://unsplash.com/@samtakespictures', 'Sam')}, {cr('https://unsplash.com/@rafaelpeier', 'Rafael Peier')} and {cr('https://unsplash.com/@yasmine_photo', 'Yasmine Arfaoui')}.
           {' '}Lookbook photos by {cr('https://unsplash.com/photos/9Dl3xyR1CDk', 'Alimarel')}, {cr('https://unsplash.com/photos/EOtK1E6L5Ok', 'Albert Luphahla')}, {cr('https://unsplash.com/photos/eDu-mxcMpXY', 'Anton K Wibowo')} and {cr('https://unsplash.com/photos/ogmenj2NGho', 'Mediamodifier')} ({cr('https://unsplash.com/photos/3ZVlU7xF0PM', 'and here')}).

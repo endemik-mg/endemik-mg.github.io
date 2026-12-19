@@ -118,14 +118,20 @@ export function ScrollProgress() {
   return <motion.div className="progress" style={{ scaleX }} />;
 }
 
-/* Image that drifts slower than the page. */
-export function Parallax({ src, alt, className, distance = 120, loading }) {
+/* Track the fixed frame, so moving the photo never changes the scroll range. */
+export function Parallax({ className, hero = false, children }) {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [-distance, distance]);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: [hero ? 'start start' : 'start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], hero ? ['0%', '19%'] : ['-7%', '7%']);
   return (
-    <div ref={ref} className={className} style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
-      <motion.img src={src} alt={alt} loading={loading} style={{ y, scale: 1.25, width: '100%', height: '100%', objectFit: 'cover' }} />
+    <div ref={ref} className={className}>
+      <motion.div className="photo-layer" style={reduce ? {} : { y, scale: hero ? 1 : 1.15 }}>
+        {children}
+      </motion.div>
     </div>
   );
 }

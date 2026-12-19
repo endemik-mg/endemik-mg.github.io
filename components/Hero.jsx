@@ -1,4 +1,5 @@
 'use client';
+import { Parallax } from './motion';
 import { useState } from 'react';
 import { profileUrl, ProfileArrow } from './SpeciesProfile';
 
@@ -21,15 +22,17 @@ export default function Hero() {
   const move = step => setIndex(i => (i + step + slides.length) % slides.length);
   return (
     <section className="hero" aria-labelledby="headline">
-      <img className="hero__img" key={id} src={photo + 1600}
-        srcSet={[800, 1200, 1600, 2200].map(w => photo + w + ' ' + w + 'w').join(', ')}
-        sizes="(max-width: 700px) 100vw, 76vw" fetchPriority="high"
-        style={{ objectPosition: position }} alt={name} />
+      <Parallax className="hero__frame" hero>
+        <img className="hero__img" key={id} src={photo + 1600}
+          srcSet={[800, 1200, 1600, 2200].map(w => photo + w + ' ' + w + 'w').join(', ')}
+          sizes="(max-width: 700px) 100vw, 76vw" fetchPriority="high"
+          style={{ objectPosition: position }} alt={name} />
+      </Parallax>
       <div className="wrap hero__inner">
         <div className="hero__copy">
           <p className="eyebrow">Conservation in Madagascar</p>
           <h1 id="headline">Protect what’s found <em>nowhere else.</em></h1>
-          <p className="lead">We’re a Malagasy conservation initiative connecting students and forest communities with the species that share our island.</p>
+          <p className="lead">We make illustrated tees about Madagascar’s lemurs. In 2027, we plan to take students into the rainforest and help families grow native trees.</p>
           <div className="ctas">
             <a href="#work" className="btn">Explore our work <Arrow direction="down" /></a>
             <a href="#tees" className="text-link">See the tees <Arrow /></a>
