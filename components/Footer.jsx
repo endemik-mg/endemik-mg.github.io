@@ -18,7 +18,7 @@ export default function Footer({ children }) {
         <div>
           <p className="footer__h">Explore</p>
           <Link href="/#work">What we do</Link><Link href="/#tees">The tees</Link><Link href="/#lookbook">Lookbook</Link><Link href="/#lemurs">Lemurs</Link>
-          <Link href="/#story">About us</Link><Link href="/#support">Support us</Link><Link href="/#faq">FAQ</Link><Link href="/contact/">Contact</Link>
+          <Link href="/#about">About us</Link><Link href="/#support">Support us</Link><Link href="/#faq">FAQ</Link><Link href="/contact/">Contact</Link>
           <Link href="/terms/">Terms and conditions</Link>
         </div>
         <div className="footer__credits">{children}</div>

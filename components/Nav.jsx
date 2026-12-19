@@ -1,84 +1,74 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import { asset, RESERVE } from '@/lib/contact';
+import { useEffect, useRef, useState } from 'react';
+import { asset } from '@/lib/contact';
 import LangSwitch from './LangSwitch';
 
 const LINKS = [
-  ['What we do', '/#work'],
-  ['The tees', '/#tees'],
-  ['Lemurs', '/#lemurs'],
-  ['About us', '/#story'],
-  ['Support us', '/#support'],
+  ['What we do', 'work'],
+  ['About us', 'about'],
+  ['Lemurs', 'lemurs'],
+  ['The tees', 'tees'],
+  ['Support us', 'support'],
 ];
 
-export default function Nav({ solid = false, current }) {
-  const [scrolled, setScrolled] = useState(false);
+export default function Nav({ current }) {
   const [open, setOpen] = useState(false);
-  const [hover, setHover] = useState(null);
-  const [active, setActive] = useState(current === 'Contact' ? '/contact/' : null);
-  // Which section is on screen: the red bar under the menu follows it.
+  const [active, setActive] = useState(null);
+  const toggle = useRef(null);
+  const close = () => setOpen(false);
+
   useEffect(() => {
-    if (current === 'Contact') return;
-    const ids = LINKS.map(([, h]) => h.slice(2));
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!els.length) return;
+    if (current) return;
+    const sections = LINKS.map(([, id]) => document.getElementById(id)).filter(Boolean);
     const pick = () => {
       const line = window.innerHeight * 0.35;
-      let on = null;
-      for (const el of els) if (el.getBoundingClientRect().top <= line) on = '/#' + el.id;
-      const last = els[els.length - 1].getBoundingClientRect();
-      if (on && last.bottom < line) on = null;
-      setActive(on);
+      const section = sections.filter(el => el.getBoundingClientRect().top <= line).pop();
+      setActive(section?.id === 'support' && section.getBoundingClientRect().bottom < line ? null : section?.id);
     };
     pick();
     window.addEventListener('scroll', pick, { passive: true });
     window.addEventListener('resize', pick);
     return () => { window.removeEventListener('scroll', pick); window.removeEventListener('resize', pick); };
   }, [current]);
-  const bar = hover || active;
+
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
-  const cls = ['nav', solid ? 'nav--static' : '', scrolled || solid ? 'is-solid' : '', open ? 'is-open' : ''].join(' ');
-  const close = () => setOpen(false);
+    if (!open) return;
+    const escape = e => {
+      if (e.key === 'Escape') { close(); toggle.current?.focus(); }
+    };
+    const desktop = window.matchMedia('(min-width: 1191px)');
+    desktop.addEventListener('change', close);
+    document.addEventListener('keydown', escape);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+
   return (
-    <motion.header
-      className={cls}
-      id="top"
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
-    >
+    <header className={open ? 'nav is-open' : 'nav'} id="top"
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
       <div className="wrap nav__inner">
-        <Link href="/" className="nav__logo" aria-label="ENDEMIK mg home">
-          <img src={asset('/assets/img/logo-light.png')} alt="ENDEMIK mg" className="logo--light" />
+        <Link href="/" className="nav__logo" aria-label="ENDEMIK mg home" onClick={close}>
+          <img src={asset('/assets/img/logo.png')} alt="ENDEMIK mg" />
         </Link>
-        <nav className="nav__links" aria-label="Main" onMouseLeave={() => setHover(null)}>
-          {[...LINKS, ['Contact', '/contact/']].map(([label, href]) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={close}
-              onMouseEnter={() => setHover(href)}
-              aria-current={current === label ? 'page' : undefined}
-              className="nav__link"
-            >
-              {label}
-              {bar === href && <motion.span layoutId="nav-underline" className="nav__underline" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
-            </Link>
-          ))}
-          <a href={RESERVE} target="_blank" rel="noopener" className="btn btn--small" onClick={close}>Order</a>
-        </nav>
-        <LangSwitch />
-        <button className="nav__toggle" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <button ref={toggle} className="nav__toggle" aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
           <span></span><span></span>
         </button>
+        <nav className="nav__links" id="main-nav" aria-label="Main">
+          {LINKS.map(([label, id]) => (
+            <Link key={id} href={'/#' + id} onClick={close} aria-current={active === id ? 'location' : undefined}>
+              {label}
+            </Link>
+          ))}
+          <Link href="/contact/" className="btn" aria-current={current === 'Contact' ? 'page' : undefined} onClick={close}>
+            Contact <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" /></svg>
+          </Link>
+        </nav>
+        <LangSwitch />
       </div>
-    </motion.header>
+    </header>
   );
 }

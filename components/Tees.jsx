@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { tees, mock, SIZES, SIZE_GUIDE, priceOf, fmtAr } from '@/lib/tees';
 import { CONTACT, wa } from '@/lib/contact';
 import { Stagger, itemVariants } from './motion';
-import '../app/extras.css';
 
 function Tee({ t, i }) {
   const [side, setSide] = useState('front');
@@ -13,7 +12,6 @@ function Tee({ t, i }) {
       className="tee"
       data-side={side}
       variants={itemVariants}
-      whileHover={{ y: -8 }}
       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
     >
       <div className="tee__stage">

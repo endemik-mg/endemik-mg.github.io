@@ -1,11 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { REVIEWS, SAMPLE_REVIEW } from '@/lib/reviews';
+import { REVIEWS } from '@/lib/reviews';
 import { CONTACT, wa } from '@/lib/contact';
 import { tees } from '@/lib/tees';
 import { Reveal, Stagger, Item } from './motion';
-import '../app/extras.css';
 
 const WORDS = ['', 'Poor', 'Fair', 'Good', 'Great', 'Love it'];
 
@@ -102,8 +101,8 @@ export default function Reviews() {
       </div>
 
       <div className="wrap">
-        <Stagger className="reviews">
-          {(count ? REVIEWS : [{ ...SAMPLE_REVIEW, sample: true }]).map((r, i) => (
+        {count > 0 && <Stagger className="reviews">
+          {REVIEWS.map((r, i) => (
             <Item as="article" className={'review' + (r.sample ? ' review--sample' : '')} key={i}>
               {r.sample && <span className="review__tag mono">Sample review · not a real customer</span>}
               <Stars value={r.stars} />
@@ -111,7 +110,7 @@ export default function Reviews() {
               <footer><b>{r.name}</b>{r.city ? `, ${r.city}` : ''} · {r.tee}</footer>
             </Item>
           ))}
-        </Stagger>
+        </Stagger>}
       </div>
     </section>
   );

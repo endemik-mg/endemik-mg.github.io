@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { LANGS, DICT } from '@/lib/i18n';
-import '../app/extras.css';
 
 /* Flags drawn as SVG, because Windows shows flag emoji as two letters. */
 function Flag({ code }) {
