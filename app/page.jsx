@@ -7,17 +7,9 @@ import Footer from '@/components/Footer';
 import LemurFilm from '@/components/LemurFilm';
 import Reviews from '@/components/Reviews';
 import { Parallax, Reveal, Stagger, Item } from '@/components/motion';
-import { asset, RESERVE, CONTACT, wa } from '@/lib/contact';
+import { asset, CONTACT, wa } from '@/lib/contact';
 
 const U = (id, q) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&${q}&q=70`;
-
-const LOOKS = [
-  ['a', '1627561526813-22c96d5f8401', 'w=900&h=1300', 'Woman in an oversized black tee and sunglasses under city lights', 'Black, night out'],
-  ['b', '1790316855870-23655daacd2a', 'w=900&h=700', 'Young man in an oversized white tee and sunglasses', 'White, street'],
-  ['c', '1780566758468-ce92e22af6c9', 'w=700&h=900', 'Woman in a long oversized white tee with wide trousers', 'Long and loose'],
-  ['d', '1622445275463-afa2ab738c34', 'w=700&h=900', 'Man in a plain oversized white tee and cap', 'Cap and tee'],
-  ['e', '1663573688915-c45fb3b45bba', 'w=900&h=700', 'Woman in a white tee and black trousers on a city street', 'City white'],
-];
 
 const LEMURS = [
   ['1562550700-2df2d4e06b24', 'Ring-tailed lemur walking along a log', 'EN', 'Ring-tailed lemur', 'Lemur catta · Maky', 'The famous striped tail. It lives in the dry forests and spiny bush of the south, and spends more time on the ground than any other lemur.', 'ring-tailed-lemur'],
@@ -30,7 +22,7 @@ const LEMURS = [
 const WORK = [
   ['field-frog', 'Endemik Field School', 'From 2027', 'Malagasy university students will spend ten days in the rainforest, learning field methods in Malagasy. Each student will then have three months of mentoring for a research project.', 'Selected students will attend free of charge. They’ll study lemurs, frogs, birds and plants and spend time with people who live beside the forest.'],
   ['ravenala', 'Nosy Ala', 'From 2027', 'We plan to work with local families to grow small islands of native trees beside existing forest. Birds, bats and lemurs can carry seeds from one island to the next.', 'Families will raise seedlings and receive payment for each tree still alive after a year. We plan to label each island and show it on a public map.'],
-  ['maki', 'Endemik wear', 'Now', 'Our first collection features four lemurs. Each tee pairs an illustration with a field label showing the species’ scientific name, habitat and conservation status.'],
+  ['maki', 'Endemik wear', 'Now', 'Our first tee features the aye-aye, known in Malagasy as the aiay. Choose a classic or oversized fit. Each order supports our conservation work in Madagascar.'],
 ];
 
 const cr = (href, name) => <a href={`${href}?utm_source=endemik&utm_medium=referral`}>{name}</a>;
@@ -54,7 +46,7 @@ export default function Home() {
                   <h3>{title}</h3>
                   <p>{description}</p>
                   {more && <details><summary>Program details</summary><p>{more}</p></details>}
-                  {plate === 'maki' && <a className="drop-link" href="#tees">See the tees</a>}
+                  {plate === 'maki' && <a className="drop-link" href="#tees">See Drop 01</a>}
                 </article>
               ))}
             </div>
@@ -69,7 +61,7 @@ export default function Home() {
             <div className="about__text">
               <h2>About us</h2>
               <p>We’re a Malagasy conservation team based between Farafangana and Ranomafana, in the southeast of the island.</p>
-              <p>The striped tail in our logo belongs to the maky. You’ll find it on one of our first four tees, along with the name scientists use for it, Lemur catta.</p>
+              <p>The striped tail in our logo belongs to the maky. For our first tee, we chose the aye-aye. In parts of Madagascar, people still kill this lemur because they believe it brings bad luck.</p>
               <p>We’re preparing two projects for 2027. At the Field School, students will learn to study wildlife in Malagasy. Through Nosy Ala, families will grow patches of native forest beside the trees that remain.</p>
               <details className="about__name">
                 <summary>About the name</summary>
@@ -118,73 +110,7 @@ export default function Home() {
 
         <LemurFilm />
 
-        <section className="section" id="tees">
-          <div className="wrap">
-            <Reveal className="section__head section__head--split">
-              <div>
-                <h2>Four lemurs, four tees</h2>
-                <a className="drop-link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02gdtVGRpJSZZVf89qxLkJbWTdRFQxK2yCp926qfY6G6RPUtGX45gB4LKGkzmY4Zs8l&id=61597005871701" target="_blank" rel="noopener">
-                  See Drop 01 on Facebook
-                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" /></svg>
-                </a>
-              </div>
-              <p className="lead">Artwork on the front. A field label on the back, with the scientific name, the range and the Red List status. Tap <strong>Back</strong> to see it.</p>
-            </Reveal>
-            <Tees />
-            <Reveal className="tees__cta">
-              <p>Pre-orders open soon. Message us on WhatsApp to reserve your size.</p>
-              <a href={RESERVE} target="_blank" rel="noopener" className="btn">Reserve on WhatsApp</a>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section" id="lookbook">
-          <div className="wrap">
-            <Reveal className="section__head section__head--split">
-              <div>
-                <h2>How it fits</h2>
-              </div>
-              <p className="lead">Every Drop 01 tee has the same oversized cut. These photos show that cut on plain tees, without our prints.</p>
-            </Reveal>
-            <Stagger className="look-grid" gap={0.1}>
-              {LOOKS.map(([k, id, q, alt, cap], i) => (
-                <Item as="figure" key={k} className={`look look--${k}`}>
-                  <img src={U(id, q)} alt={alt} loading="lazy" />
-                  <figcaption><span>0{i + 1}</span><b>{cap}</b></figcaption>
-                </Item>
-              ))}
-            </Stagger>
-            <Stagger className="fit" gap={0.1}>
-              {[['Shoulder', 'Dropped, sits below the shoulder bone.'], ['Sleeve', 'Wide, falls to the elbow.'], ['Body', 'Boxy, and longer than a regular tee.'], ['Sizing', 'Your usual size for the oversized look. One down for a closer fit.']].map(([h, p], i) => (
-                <Item key={h}><span>0{i + 1}</span><h4>{h}</h4><p>{p}</p></Item>
-              ))}
-            </Stagger>
-          </div>
-        </section>
-
-        <section className="section" id="how">
-          <div className="wrap how__grid">
-            <Reveal><div className="fieldlabel" aria-label="Example field label">
-              <div className="fieldlabel__top">
-                <span className="chip chip--en chip--lg">EN</span>
-                <span className="mono small">SPECIMEN 001 / ALA</span>
-              </div>
-              <p className="fieldlabel__latin">Lemur catta</p>
-              <p className="mono">Ring-tailed lemur · Maky</p>
-              <hr />
-              <p className="mono small">Madagascar · South and southwest<br />Dry forest, spiny bush, gallery forest</p>
-              <div className="fieldlabel__scale"><span></span><span></span><span></span><span></span><em className="mono small">Only here.</em></div>
-            </div></Reveal>
-            <Reveal delay={0.15}>
-              <h2>What's printed where</h2>
-              <Stagger as="ol" className="steps" gap={0.15}>
-                {[['Front', 'We screen-print the lemur or a detail you can recognise, like the rings on a maky’s tail.'], ['Back', "A field label gives the lemur’s names, habitat and conservation status."], ['Neck label', 'The EN badge, your size, and one fact about the lemur to start a conversation.']].map(([h, p], i) => (
-                  <Item as="li" key={h}><b>0{i + 1}</b><div><h4>{h}</h4><p>{p}</p></div></Item>
-                ))}
-              </Stagger>
-            </Reveal>
-          </div>
-        </section>
+        <Tees />
 
         <Reviews />
 
@@ -197,7 +123,7 @@ export default function Home() {
               <p className="lead">We are setting ENDEMIK mg up as a registered association. Until it has its own bank account, we are not taking donations through this site. Here is how you can help now.</p>
             </Reveal>
             <Stagger className="fit support__grid" gap={0.1}>
-              {[['Partner with us', 'We’d like to plan both projects with local villages, universities, parks and research stations.'], ['Fund a program', 'Ask us for the project outline, budget and work plan for 2027 to 2029.'], ['Lend equipment or time', 'Binoculars, GPS units, field guides, sound recorders, or a few days of teaching in the field.'], ['Reserve a tee', 'Choose a lemur from our first collection and send us your size on WhatsApp.']].map(([h, p], i) => (
+              {[['Partner with us', 'We’d like to plan both projects with local villages, universities, parks and research stations.'], ['Fund a program', 'Ask us for the project outline, budget and work plan for 2027 to 2029.'], ['Lend equipment or time', 'Binoculars, GPS units, field guides, sound recorders, or a few days of teaching in the field.'], ['Reserve a tee', 'Choose your fit and size for the Aye-Aye tee and send us your request on WhatsApp.']].map(([h, p], i) => (
                 <Item key={h}><span>0{i + 1}</span><h4>{h}</h4><p>{p}</p></Item>
               ))}
             </Stagger>
@@ -228,9 +154,6 @@ export default function Home() {
         </p>
         <p className="small">From Unsplash by{' '}
           {cr('https://unsplash.com/@davidclode', 'David Clode')}, {cr('https://unsplash.com/@jcguarinpenaranda', 'Juan Camilo Guarin P')}, {cr('https://unsplash.com/@brewbottle', 'Bob Brewer')}, {cr('https://unsplash.com/@samtakespictures', 'Sam')}, {cr('https://unsplash.com/@rafaelpeier', 'Rafael Peier')} and {cr('https://unsplash.com/@yasmine_photo', 'Yasmine Arfaoui')}.
-          {' '}Lookbook photos by {cr('https://unsplash.com/photos/9Dl3xyR1CDk', 'Alimarel')}, {cr('https://unsplash.com/photos/EOtK1E6L5Ok', 'Albert Luphahla')}, {cr('https://unsplash.com/photos/eDu-mxcMpXY', 'Anton K Wibowo')} and {cr('https://unsplash.com/photos/ogmenj2NGho', 'Mediamodifier')} ({cr('https://unsplash.com/photos/3ZVlU7xF0PM', 'and here')}).
-          {' '}Blank tees for the mockups by {cr('https://unsplash.com/photos/4rUYuwJ2vGw', 'mockupbee')}, {cr('https://unsplash.com/photos/Cs4GVbMqKGY', 'Ryan Hoffman')}, {cr('https://unsplash.com/photos/Z_8Fx39Bl0o', 'Joshua Díaz')} and {cr('https://unsplash.com/photos/8ACmRoleM24', 'Avtar Singh')}.
-          {' '}Models wearing the tees by {cr('https://unsplash.com/photos/-jEnBG6BMVw', 'Alexander Mass')}, {cr('https://unsplash.com/photos/JWBeQfrOqhw', 'Ernest Flowers')}, {cr('https://unsplash.com/photos/e2gyCkNhPaU', 'Abdullah Arain')} and {cr('https://unsplash.com/photos/Dddi23xkZGc', 'Joseph Okon')}.
           {' '}Lemur video by {cr('https://www.pexels.com/@enginakyurt', 'Engin Akyurt')} on Pexels.
           {' '}Tee artwork by ENDEMIK.
         </p>

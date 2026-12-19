@@ -45,7 +45,7 @@ export default function LemurFilm() {
         <Reveal className="film__card">
           <p className="eyebrow">Maky · Lemur catta</p>
           <h2>Better together</h2>
-          <p>Ring-tailed lemurs live in troops and huddle in tight balls to keep warm. On cool mornings they sit up and face the sun to warm their bellies. Our Maky tee is for them.</p>
+          <p>Ring-tailed lemurs live in troops and huddle in tight balls to keep warm. On cool mornings they sit up and face the sun to warm their bellies.</p>
         </Reveal>
       </div>
       {!failed && <p className="film__credit mono">Video: <a href="https://www.pexels.com/video/cozy-ring-tailed-lemurs-in-natural-habitat-32191394/" target="_blank" rel="noopener">Engin Akyurt</a> on Pexels</p>}

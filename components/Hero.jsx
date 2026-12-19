@@ -35,7 +35,7 @@ export default function Hero() {
           <p className="lead">We make illustrated tees about Madagascar’s lemurs. In 2027, we plan to take students into the rainforest and help families grow native trees.</p>
           <div className="ctas">
             <a href="#work" className="btn">Explore our work <Arrow direction="down" /></a>
-            <a href="#tees" className="text-link">See the tees <Arrow /></a>
+            <a href="#tees" className="text-link">See Drop 01 <Arrow /></a>
           </div>
         </div>
         <div className="species-control">

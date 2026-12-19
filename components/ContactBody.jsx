@@ -1,14 +1,18 @@
 'use client';
 import { motion } from 'motion/react';
-import { CHANNELS, CONTACT, Icon, wa } from '@/lib/contact';
+import { fits, reserveDrop } from '@/lib/drop';
+import { SIZES } from '@/lib/tees';
+import { CHANNELS, Icon } from '@/lib/contact';
 import { Parallax, Reveal, Stagger, itemVariants, EASE } from './motion';
 
 export default function ContactBody() {
   function submit(e) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const msg = `Hi ENDEMIK! I'm ${f.get('name')}. I'd like to reserve the ${f.get('tee')}, size ${f.get('size')}.` + (f.get('msg') ? '\n' + f.get('msg') : '');
-    if (CONTACT.whatsapp) window.open(wa(msg), '_blank', 'noopener');
+    const request = reserveDrop({
+      fit: f.get('fit'), size: f.get('size'), name: f.get('name'), note: f.get('msg'),
+    });
+    window.open(request, '_blank', 'noopener');
   }
   return (
     <>
@@ -19,7 +23,7 @@ export default function ContactBody() {
               Say hi
             </motion.h1>
             <motion.p className="contact-hero__lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6 }}>
-              Reserve a tee from the Lemur Drop, ask about sizes, or tell us which species should come next. WhatsApp is the fastest way to reach us.
+              Reserve an Aye-Aye tee, ask about sizes or suggest our next species. WhatsApp is the fastest way to reach us.
             </motion.p>
           </div>
           <motion.figure className="contact-hero__img" initial={{ opacity: 0, scale: 0.92, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.2, ease: EASE, delay: 0.3 }}>
@@ -58,20 +62,20 @@ export default function ContactBody() {
           <Reveal className="order-box">
             <div>
               <h2>Reserve a tee</h2>
-              <p>Pick a tee and a size. We'll open WhatsApp with your message ready to send.</p>
+              <p>Choose the fit and size of your Aye-Aye tee. Your request will open in WhatsApp.</p>
             </div>
             <form className="order-form" onSubmit={submit}>
               <label>Your name<input name="name" required autoComplete="name" /></label>
-              <label>Tee
-                <select name="tee">
-                  <option>Maky tee (ring-tailed lemur)</option>
-                  <option>Stay Nosy tee (aye-aye)</option>
-                  <option>Sifaka tee (Verreaux's sifaka)</option>
-                  <option>Ruffed tee (black-and-white ruffed lemur)</option>
+              <label>Fit
+                <select name="fit">
+                  {fits.map(f => <option key={f.name} value={f.name}>{f.name}</option>)}
                 </select>
               </label>
               <label>Size
-                <select name="size" defaultValue="M"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+                <select name="size" required defaultValue="">
+                  <option disabled value="">Pick a size</option>
+                  {SIZES.map(s => <option key={s} value={s}>{s}</option>)}
+                </select>
               </label>
               <label className="order-form__wide">Message (optional)<textarea name="msg" rows={3} placeholder="City, quantity, questions..." /></label>
               <motion.button className="btn order-form__wide" type="submit" whileTap={{ scale: 0.97 }}>Send on WhatsApp</motion.button>

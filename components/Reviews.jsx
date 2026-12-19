@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { REVIEWS } from '@/lib/reviews';
 import { CONTACT, wa } from '@/lib/contact';
-import { tees } from '@/lib/tees';
+import { fits } from '@/lib/drop';
 import { Reveal, Stagger, Item } from './motion';
 
 const WORDS = ['', 'Poor', 'Fair', 'Good', 'Great', 'Love it'];
@@ -90,8 +90,8 @@ export default function Reviews() {
               <label>Your name<input name="name" required autoComplete="given-name" /></label>
               <label>City<input name="city" autoComplete="address-level2" placeholder="Optional" /></label>
             </div>
-            <label>Tee
-              <select name="tee">{tees.map((t) => <option key={t.id}>{t.name}</option>)}</select>
+            <label>Fit
+              <select name="tee">{fits.map(f => <option key={f.name} value={`Aye-Aye tee (${f.name})`}>{f.name}</option>)}</select>
             </label>
             <label>Your review<textarea name="text" rows={3} placeholder="Fit, fabric, print, delivery..." /></label>
             <button className="btn" type="submit" disabled={!stars} style={{ opacity: stars ? 1 : 0.5 }}>Send my rating on WhatsApp</button>

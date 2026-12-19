@@ -5,7 +5,7 @@ import './glass.css';
 import { SHARE_IMAGE } from '@/lib/share';
 
 const SITE = 'https://endemik-mg.github.io';
-const DESC = 'Discover the lemurs of Madagascar, our illustrated tees, and our plans for a field school and native forest restoration in 2027.';
+const DESC = 'Discover the lemurs of Madagascar, our Drop 01 Aye-Aye tee, and our plans for a field school and native forest restoration in 2027.';
 
 export const metadata = {
   metadataBase: new URL(SITE),
@@ -41,16 +41,6 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href={asset('/assets/css/fonts.css?v=3')} />
       </head>
       <body>
-        {/* Fabric warp and speckled ink for the tee prints. */}
-        <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-          <filter id="endemik-ink" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="7" result="w" />
-            <feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="d" />
-            <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="3" result="g" />
-            <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.25" result="m" />
-            <feComposite in="d" in2="m" operator="in" />
-          </filter>
-        </svg>
         {children}
       </body>
     </html>
