@@ -72,8 +72,8 @@ h3{font-size:clamp(1.55rem,2.15vw,2.35rem);letter-spacing:-.035em}
 
 /* The specimen caption and arrows belong to the photograph. */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#071611;color:var(--bg)}
-.hero__img{position:absolute;right:0;top:0;width:76%;height:100%;object-fit:cover;z-index:-2;animation:appear .4s ease-out}
-@keyframes appear{from{opacity:.35}}
+.hero__img{position:absolute;right:0;top:0;width:76%;height:100%;object-fit:cover;z-index:-2;}
+
 .hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071611 24%,rgba(7,22,17,.86) 36%,rgba(7,22,17,.57) 51%,transparent 72%),linear-gradient(0deg,#04140edd,transparent 28%)}
 .hero__inner{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(560px,73svh,830px);padding-block:86px 105px}
 .hero__copy{width:56%}
@@ -84,7 +84,7 @@ h3{font-size:clamp(1.55rem,2.15vw,2.35rem);letter-spacing:-.035em}
 .hero .btn{background:#faf8ee;color:var(--text);gap:22px}
 .hero .btn:hover{background:#ecd29a}
 .species-control{position:absolute;bottom:36px;right:0;display:flex;align-items:center;gap:10px;text-align:right;text-shadow:0 1px 5px #0009}
-.species-control div{margin-right:14px;font:500 .9rem/1.5 var(--body)}
+.species-control div{margin-right:8px;font:500 .9rem/1.5 var(--body)}
 .species-control i{display:block;font:italic 1rem/1.55 var(--serif);color:#eee5ce}
 .species-control button{color:white;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;width:46px;height:46px;flex:none;background:#091b1740}
 .species-control button:hover{color:var(--text);background:var(--bg)}
@@ -104,7 +104,7 @@ h3{font-size:clamp(1.55rem,2.15vw,2.35rem);letter-spacing:-.035em}
   .hero .ctas{gap:15px 21px}
   .hero .btn{padding:14px 18px;gap:10px}
   .hero .text-link{gap:5px}
-  .species-control{position:static;text-align:left;margin-top:30px;border-top:1px solid #ffffff38;padding-top:20px}
+  .species-control{position:static;text-align:left;margin-top:26px}
   .species-control div{margin-right:auto;font-size:.79rem}
   .species-control i{font-size:.91rem}
 }
@@ -208,12 +208,12 @@ summary{font-weight:600;padding:16px 0}
 
 .card__img{aspect-ratio:4/5;overflow:hidden;position:relative}
 .card__img img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
-.card:hover .card__img img{transform:scale(1.06)}
+
 .card__img .chip{position:absolute;top:12px;left:12px}
-.card__body{padding:20px 0 0}
+.card__body{padding:18px clamp(14px,1.2vw,20px)}
 .card__body h3{font-size:1.4rem}
 .card__body .mono{display:block;font-family:var(--serif);font-style:italic;color:var(--green);font-size:.95rem;margin:6px 0 12px}
-.card__body p:last-child{font-size:.88rem;color:var(--mute)}
+.card__fact{font-size:.88rem;color:var(--mute)}
 
 /* footer */
 .footer{border-top:1px solid var(--line);padding:70px 0 30px;background:#0a271e;color:var(--bg);--mute:#c0cdc4;--line:#ffffff38;--line2:#ffffff55}
@@ -283,7 +283,7 @@ summary{font-weight:600;padding:16px 0}
 .qa__item p{color:var(--mute);padding:0 40px 26px 0;margin-top:-6px}
 /* Collection, support, and other pages */
 .tee{display:flex;flex-direction:column;border-radius:6px}
-.tee__stage,.card__img,.look,.channel,.order-box,.rate__form{border-radius:4px}
+.tee__stage,.look,.channel,.order-box,.rate__form{border-radius:4px}
 .tee__no{position:absolute;top:12px;right:12px;font:500 .8rem var(--mono);background:#ffffffdf;padding:2px 6px}
 .tee__meta{margin-bottom:12px}
 .tee .order{margin-top:auto}

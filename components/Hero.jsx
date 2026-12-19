@@ -1,10 +1,11 @@
 'use client';
 import { useState } from 'react';
+import { profileUrl, ProfileArrow } from './SpeciesProfile';
 
 const slides = [
-  ['1792986938320-625a690b7fa8', 'Black-and-white ruffed lemur', 'Varecia variegata', '56% 46%'],
-  ['1562550700-2df2d4e06b24', 'Ring-tailed lemur', 'Lemur catta', '43% 80%'],
-  ['1779574230076-5c2a797ac6b6', "Coquerel's sifaka", 'Propithecus coquereli', '50% 40%'],
+  ['1792986938320-625a690b7fa8', 'Black-and-white ruffed lemur', 'Varecia variegata', '56% 46%', 'black-and-white-ruffed-lemur'],
+  ['1562550700-2df2d4e06b24', 'Ring-tailed lemur', 'Lemur catta', '43% 80%', 'ring-tailed-lemur'],
+  ['1779574230076-5c2a797ac6b6', "Coquerel's sifaka", 'Propithecus coquereli', '50% 40%', 'coquerels-sifaka'],
 ];
 
 function Arrow({direction}) {
@@ -15,7 +16,7 @@ function Arrow({direction}) {
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
-  const [id, name, latin, position] = slides[index];
+  const [id, name, latin, position, slug] = slides[index];
   const photo = 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&q=75&w=';
   const move = step => setIndex(i => (i + step + slides.length) % slides.length);
   return (
@@ -36,8 +37,10 @@ export default function Hero() {
         </div>
         <div className="species-control">
           <div aria-live="polite" aria-atomic="true">
-            <span>{name}</span>
-            <i lang="la">{latin}</i>
+            <a key={slug} href={profileUrl(slug)} target="_blank" rel="noopener noreferrer">
+              <span>{name} <ProfileArrow /></span>
+              <i lang="la">{latin}</i>
+            </a>
           </div>
           <button type="button" onClick={() => move(-1)} aria-label="Previous lemur"><Arrow direction="left" /></button>
           <button type="button" onClick={() => move(1)} aria-label="Next lemur"><Arrow /></button>

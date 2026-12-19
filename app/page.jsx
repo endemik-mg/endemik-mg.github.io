@@ -1,5 +1,6 @@
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
+import { profileUrl, ProfileArrow } from '@/components/SpeciesProfile';
 import Tees from '@/components/Tees';
 import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
@@ -19,11 +20,11 @@ const LOOKS = [
 ];
 
 const LEMURS = [
-  ['1562550700-2df2d4e06b24', 'Ring-tailed lemur walking along a log', 'EN', 'Ring-tailed lemur', 'Lemur catta · Maky', 'The famous striped tail. It lives in the dry forests and spiny bush of the south, and spends more time on the ground than any other lemur.'],
-  ['1765557536291-a5135e845e42', "Verreaux's sifaka clinging to a tree with its baby", 'CR', "Verreaux's sifaka", 'Propithecus verreauxi', 'A white leaper of the southern forests. When it has to cross open ground, it bounds sideways on its back legs.'],
-  ['1779574230076-5c2a797ac6b6', "Coquerel's sifaka holding green leaves", 'CR', "Coquerel's sifaka", 'Propithecus coquereli', 'White coat, chestnut arms. It lives in the dry forests of the northwest and eats leaves, flowers and fruit.'],
-  ['1792986938320-625a690b7fa8', 'Black-and-white ruffed lemur with amber eyes', 'CR', 'Black-and-white ruffed lemur', 'Varecia variegata', 'A loud fruit-eater of the eastern rainforests, and an important seed disperser for the trees it lives in.'],
-  ['1781642349363-2fdacb95fe54', 'Indri clinging to a tree trunk high in the forest', 'CR', 'Indri', 'Indri indri', 'The largest living lemur, famous for its haunting song that carries across the eastern rainforest.'],
+  ['1562550700-2df2d4e06b24', 'Ring-tailed lemur walking along a log', 'EN', 'Ring-tailed lemur', 'Lemur catta · Maky', 'The famous striped tail. It lives in the dry forests and spiny bush of the south, and spends more time on the ground than any other lemur.', 'ring-tailed-lemur'],
+  ['1765557536291-a5135e845e42', "Verreaux's sifaka clinging to a tree with its baby", 'CR', "Verreaux's sifaka", 'Propithecus verreauxi', 'A white leaper of the southern forests. When it has to cross open ground, it bounds sideways on its back legs.', 'verreauxs-sifaka'],
+  ['1779574230076-5c2a797ac6b6', "Coquerel's sifaka holding green leaves", 'CR', "Coquerel's sifaka", 'Propithecus coquereli', 'White coat, chestnut arms. It lives in the dry forests of the northwest and eats leaves, flowers and fruit.', 'coquerels-sifaka'],
+  ['1792986938320-625a690b7fa8', 'Black-and-white ruffed lemur with amber eyes', 'CR', 'Black-and-white ruffed lemur', 'Varecia variegata', 'A loud fruit-eater of the eastern rainforests, and an important seed disperser for the trees it lives in.', 'black-and-white-ruffed-lemur'],
+  ['1781642349363-2fdacb95fe54', 'Indri clinging to a tree trunk high in the forest', 'CR', 'Indri', 'Indri indri', 'The largest living lemur, famous for its haunting song that carries across the eastern rainforest.', 'indri'],
 ];
 
 const WORK = [
@@ -106,17 +107,29 @@ export default function Home() {
             <Reveal className="section__head section__head--split">
               <div>
                 <h2>Meet the lemurs</h2>
+                <p className="profile-note">Each card opens a New England Primate Conservancy profile in a new tab.</p>
               </div>
               <p className="lead">In 2020 the IUCN found that 103 of the 107 lemur species still living were threatened, and about a third were Critically Endangered.</p>
             </Reveal>
-            <Stagger className="cards" gap={0.1}>
-              {LEMURS.map(([id, alt, st, h, latin, p]) => (
-                <Item as="article" key={h} className="card">
-                  <div className="card__img"><img src={U(id, 'w=700&h=880')} alt={alt} loading="lazy" /><span className={`chip chip--${st.toLowerCase()}`}>{st}</span></div>
-                  <div className="card__body"><h3>{h}</h3><p className="mono">{latin}</p><p>{p}</p></div>
-                </Item>
+            <div className="cards">
+              {LEMURS.map(([id, alt, st, h, latin, p, slug]) => (
+                <a className="card" key={id} href={profileUrl(slug)} target="_blank" rel="noopener noreferrer"
+                  aria-labelledby={`name-${slug} action-${slug}`}>
+                  <div className="card__img">
+                    <img src={U(id, 'w=700&h=880')} alt={alt} loading="lazy" />
+                    <span className={`chip chip--${st.toLowerCase()}`}>{st}</span>
+                  </div>
+                  <div className="card__body">
+                    <h3 id={`name-${slug}`}>{h}</h3>
+                    <p className="mono">{latin}</p>
+                    <p className="card__fact">{p}</p>
+                  </div>
+                  <span className="card__link" id={`action-${slug}`}>
+                    Species profile <ProfileArrow />
+                  </span>
+                </a>
               ))}
-            </Stagger>
+            </div>
             <p className="footnote">Status chips show each species' IUCN Red List category. We check them again before every print run, because categories change.</p>
           </div>
         </section>

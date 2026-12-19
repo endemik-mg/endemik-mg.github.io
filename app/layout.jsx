@@ -1,6 +1,7 @@
 import './globals.css';
 import { asset } from '@/lib/contact';
 import './extras.css';
+import './glass.css';
 import { SHARE_IMAGE } from '@/lib/share';
 
 const SITE = 'https://endemik-mg.github.io';
