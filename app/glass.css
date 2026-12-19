@@ -157,7 +157,7 @@
 .drop__intro{align-self:end}
 .drop__intro .eyebrow{margin-bottom:14px;color:var(--cr-deep)}
 .drop__intro h2{font-size:clamp(2.65rem,4.45vw,4.8rem);margin-bottom:6px}
-.drop__species{font:italic 600 clamp(1.35rem,2vw,1.85rem)/1.2 var(--italic);color:var(--green)}
+.drop__species{font:italic 400 clamp(1.15rem,1.7vw,1.55rem)/1.25 var(--italic);color:var(--green)}
 .drop__details>p{color:var(--mute);margin:16px 0 22px;max-width:54ch}
 .drop fieldset{border:0;margin-bottom:18px}
 .drop legend{margin-bottom:8px;font-weight:600;font-size:.94rem}

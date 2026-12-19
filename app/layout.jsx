@@ -37,8 +37,8 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="preload" href={asset('/assets/fonts/Anton-400.woff2')} as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href={asset('/assets/fonts/CormorantGaramond-Italic.woff2')} as="font" type="font/woff2" crossOrigin="" />
-        <link rel="stylesheet" href={asset('/assets/css/fonts.css?v=3')} />
+        <link rel="preload" href={asset('/assets/fonts/TeXGyreAdventor-bolditalic.woff2')} as="font" type="font/woff2" crossOrigin="" />
+        <link rel="stylesheet" href={asset('/assets/css/fonts.css?v=4')} />
       </head>
       <body>
         {children}
