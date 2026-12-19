@@ -99,7 +99,7 @@ h3{font-size:clamp(1.55rem,2.15vw,2.35rem);letter-spacing:-.035em}
 .hero .eyebrow{color:#faf4e6}
 .hero h1{font-size:clamp(2.3rem,5.15vw,5rem);line-height:1.12}
 .hero h1:lang(fr){font-size:clamp(2.1rem,4.7vw,4.6rem)}
-.hero h1 em{display:block;text-transform:none;color:#ffb39e;font:italic 700 1.02em/1.1 var(--italic);letter-spacing:-.02em}
+.hero h1 em{display:block;text-transform:none;color:#ffb39e;font:400 1.08em/1.12 'Endemik Script','Brush Script MT',cursive;letter-spacing:0;padding-left:.04em}
 .hero .lead{max-width:44ch;color:#e1e7e1;margin:26px 0 32px;line-height:1.65;font-size:clamp(1rem,1.26vw,1.26rem)}
 .hero .btn{gap:22px}
 .nav__links .btn,.hero .btn,.support__cta .btn:not(.btn--line){background-color:var(--red)}
