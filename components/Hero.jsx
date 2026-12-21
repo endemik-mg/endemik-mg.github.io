@@ -32,10 +32,10 @@ export default function Hero() {
         <div className="hero__copy">
           <p className="eyebrow">Conservation in Madagascar</p>
           <h1 id="headline">Protect what’s found <em>nowhere else.</em></h1>
-          <p className="lead">We make illustrated tees about Madagascar’s lemurs. In 2027, we plan to take students into the rainforest and help families grow native trees.</p>
+          <p className="lead">We’re a Malagasy team working to protect Madagascar’s forests and wildlife. In 2027, we plan to train students in the field and grow native trees with families.</p>
           <div className="ctas">
             <a href="#work" className="btn">Explore our work <Arrow direction="down" /></a>
-            <a href="#tees" className="text-link">See Drop 01 <Arrow /></a>
+            <a href="#support" className="text-link">Support our projects <Arrow /></a>
           </div>
         </div>
         <div className="species-control">

@@ -1,0 +1,8 @@
+.project { display:grid; grid-template-columns: 1.45fr 1fr; gap:clamp(32px,6vw,100px); align-items:start }
+.project h1 { font:400 clamp(2.7rem,6vw,5.5rem)/1.1 var(--display); margin:16px 0 24px }
+.project h2 { font:600 1.35rem/1.25 var(--body); margin:32px 0 10px; letter-spacing:normal; text-transform:none }
+.project p { margin-top:16px; line-height:1.6 }
+.project aside { background:var(--sand); padding:clamp(20px,3vw,44px); border-radius:20px }
+.project img { width:100%; height:180px; object-fit:contain; mix-blend-mode:multiply }
+.project aside a { display:flex; margin-top:20px; justify-content:center; text-align:center; height:auto; white-space:normal; padding-block:12px }
+@media(max-width:840px){ .project { grid-template-columns:1fr } }

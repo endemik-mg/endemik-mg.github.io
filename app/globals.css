@@ -387,3 +387,8 @@ summary{font-weight:600;padding:16px 0}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+.fit-note { margin: 18px 0; padding-block: 14px; border-block: 1px solid var(--line) }
+.fit-note summary { font-weight: 600; cursor: pointer }
+.fit-note p { margin-top: 10px; line-height: 1.55 }
+#support .support__cta .btn { height:auto; white-space:normal; text-align:center; padding-block:14px }

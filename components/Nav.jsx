@@ -6,10 +6,10 @@ import LangSwitch from './LangSwitch';
 
 const LINKS = [
   ['What we do', 'work'],
+  ['Support us', 'support'],
   ['About us', 'about'],
   ['Lemurs', 'lemurs'],
   ['The tees', 'tees'],
-  ['Support us', 'support'],
 ];
 
 export default function Nav({ current }) {

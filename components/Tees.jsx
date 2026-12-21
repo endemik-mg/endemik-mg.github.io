@@ -55,6 +55,10 @@ export default function Tees() {
               ))}
             </div>
           </fieldset>
+          <details className="fit-note">
+            <summary>Fit and delivery</summary>
+            <p>For a relaxed oversized fit, choose your usual size. For a closer fit, go down one size. Send your city on WhatsApp for delivery options. We confirm the price in ariary before payment.</p>
+          </details>
           <div className="drop__order">
             <div className="order__qty">
               <button type="button" disabled={quantity === 1} onClick={() => setQuantity(quantity - 1)} aria-label="One less">−</button>

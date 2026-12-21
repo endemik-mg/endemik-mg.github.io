@@ -19,11 +19,8 @@ const LEMURS = [
   ['1781642349363-2fdacb95fe54', 'Indri clinging to a tree trunk high in the forest', 'CR', 'Indri', 'Indri indri', 'The largest living lemur, famous for its haunting song that carries across the eastern rainforest.', 'indri'],
 ];
 
-const WORK = [
-  ['field-frog', 'Endemik Field School', 'From 2027', 'Malagasy university students will spend ten days in the rainforest, learning field methods in Malagasy. Each student will then have three months of mentoring for a research project.', 'Selected students will attend free of charge. They’ll study lemurs, frogs, birds and plants and spend time with people who live beside the forest.'],
-  ['ravenala', 'Nosy Ala', 'From 2027', 'We plan to work with local families to grow small islands of native trees beside existing forest. Birds, bats and lemurs can carry seeds from one island to the next.', 'Families will raise seedlings and receive payment for each tree still alive after a year. We plan to label each island and show it on a public map.'],
-  ['maki', 'Endemik wear', 'Now', 'Our first tee features the aye-aye, known in Malagasy as the aiay. Choose a classic or oversized fit. Each order supports our conservation work in Madagascar.'],
-];
+import { WORK, paths, enquiry } from '@/lib/projects';
+import Link from 'next/link';
 
 const cr = (href, name) => <a href={`${href}?utm_source=endemik&utm_medium=referral`}>{name}</a>;
 
@@ -37,7 +34,7 @@ export default function Home() {
           <div className="wrap">
             <h2>What we do</h2>
             <div className="work__grid">
-              {WORK.map(([plate, title, when, description, more]) => (
+              {WORK.map(([plate, title, when, description, more], index) => (
                 <article key={title}>
                   <div className="work__top">
                     <img src={asset(`/assets/img/${plate}.jpg`)} alt="" loading="lazy" />
@@ -45,11 +42,31 @@ export default function Home() {
                   </div>
                   <h3>{title}</h3>
                   <p>{description}</p>
-                  {more && <details><summary>Program details</summary><p>{more}</p></details>}
+                  {more && <Link className="drop-link" href={paths[index]}>{index === 0 ? 'Explore the Field School' : 'Explore Nosy Ala'}</Link>}
                   {plate === 'maki' && <a className="drop-link" href="#tees">See Drop 01</a>}
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="section support" id="support">
+          <div className="wrap">
+            <Reveal className="section__head section__head--split">
+              <div>
+                <h2>Support us</h2>
+              </div>
+              <p className="lead">We’re registering our association. We welcome funding enquiries, but we don’t accept donations on this site.</p>
+            </Reveal>
+            <Stagger className="fit support__grid" gap={0.1}>
+              {[['Partner with us', 'We’d like to plan both projects with local villages, universities, parks and research stations.'], ['Fund a program', 'Ask us for the project outline, budget and work plan for 2027 to 2029.'], ['Lend equipment or time', 'Binoculars, GPS units, field guides, sound recorders, or a few days of teaching in the field.'], ['Reserve a tee', 'Choose your fit and size for the Aye-Aye tee and send us your request on WhatsApp.']].map(([h, p], i) => (
+                <Item key={h}><span>0{i + 1}</span><h4>{h}</h4><p>{p}</p></Item>
+              ))}
+            </Stagger>
+            <Reveal className="support__cta">
+              <a href={enquiry(CONTACT.email, "ENDEMIK 2027")} className="btn">Request a budget and work plan</a>
+              <a href={wa("Hi ENDEMIK! I’d like to support your conservation work.")} target="_blank" rel="noopener" className="btn btn--line">Message on WhatsApp</a>
+            </Reveal>
           </div>
         </section>
 
@@ -113,26 +130,6 @@ export default function Home() {
         <Tees />
 
         <Reviews />
-
-        <section className="section support" id="support">
-          <div className="wrap">
-            <Reveal className="section__head section__head--split">
-              <div>
-                <h2>Support us</h2>
-              </div>
-              <p className="lead">We are setting ENDEMIK mg up as a registered association. Until it has its own bank account, we are not taking donations through this site. Here is how you can help now.</p>
-            </Reveal>
-            <Stagger className="fit support__grid" gap={0.1}>
-              {[['Partner with us', 'We’d like to plan both projects with local villages, universities, parks and research stations.'], ['Fund a program', 'Ask us for the project outline, budget and work plan for 2027 to 2029.'], ['Lend equipment or time', 'Binoculars, GPS units, field guides, sound recorders, or a few days of teaching in the field.'], ['Reserve a tee', 'Choose your fit and size for the Aye-Aye tee and send us your request on WhatsApp.']].map(([h, p], i) => (
-                <Item key={h}><span>0{i + 1}</span><h4>{h}</h4><p>{p}</p></Item>
-              ))}
-            </Stagger>
-            <Reveal className="support__cta">
-              <a href={`mailto:${CONTACT.email}`} className="btn">Email us</a>
-              <a href={wa("Hi ENDEMIK! I’d like to support your conservation work.")} target="_blank" rel="noopener" className="btn btn--line">Message on WhatsApp</a>
-            </Reveal>
-          </div>
-        </section>
 
         <section className="section faq" id="faq">
           <div className="wrap faq__grid">
