@@ -37,7 +37,7 @@ export default function Home() {
               {WORK.map(([plate, title, when, description, more], index) => (
                 <article key={title}>
                   <div className="work__top">
-                    <img src={asset(`/assets/img/${plate}.jpg`)} alt="" loading="lazy" />
+                    <img src={asset(`/assets/img/${plate}-photo.jpg`)} alt="" loading="lazy" />
                     <span>{when}</span>
                   </div>
                   <h3>{title}</h3>
@@ -144,10 +144,11 @@ export default function Home() {
 
       <Footer>
         <details><summary>Photos &amp; illustrations</summary>
-        <p className="small">Illustrations ·{' '}
-          <a href="https://www.pinterest.com/pin/429108670738850393/">Bilder-Atlas zur wissenschaftlich-populären Naturgeschichte der Wirbelthiere</a>,{' '}
-          <a href="https://www.pinterest.com/pin/327285097898922450/">Ravenala madagascariensis</a>,{' '}
-          <a href="https://www.pinterest.com/pin/519954719476304083/">Dictionnaire universel d’histoire naturelle</a>.
+        <p className="small">Illustrative photographs, resized and cropped for display. These do not document ENDEMIK activities.{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Inventaire_floristiques_%C3%A0_Ranomafana_(45413).jpg">Ranomafana survey by Mendel264 (CC0)</a>,{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Seedling_planting.jpg">Seedling planting by USFS Region 5 (public domain)</a>,{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Aye-aye.jpg">Aye-aye by Iraiidh</a> under{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
         </p>
         <p className="small">From Unsplash by{' '}
           {cr('https://unsplash.com/@davidclode', 'David Clode')}, {cr('https://unsplash.com/@jcguarinpenaranda', 'Juan Camilo Guarin P')}, {cr('https://unsplash.com/@brewbottle', 'Bob Brewer')}, {cr('https://unsplash.com/@samtakespictures', 'Sam')}, {cr('https://unsplash.com/@rafaelpeier', 'Rafael Peier')} and {cr('https://unsplash.com/@yasmine_photo', 'Yasmine Arfaoui')}.
